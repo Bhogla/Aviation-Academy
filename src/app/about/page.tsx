@@ -18,6 +18,7 @@ import Container from '@/components/ui/Container';
 import PageHero from '@/components/page/PageHero';
 import SectionHeader from '@/components/page/SectionHeader';
 import Reveal from '@/components/page/Reveal';
+import FlyingPlane from '@/components/page/FlyingPlane';
 import IconTiles from '@/components/page/IconTiles';
 import EnquiryButton from '@/components/enquiry/EnquiryButton';
 import Button from '@/components/ui/Button';
@@ -213,7 +214,8 @@ export default function AboutPage() {
               </p>
             </Reveal>
           </div>
-          <div className="mt-14">
+          <FlyingPlane className="mt-12 md:mt-16" />
+          <div className="mt-10 md:mt-12">
             <SectionHeader kicker="OUR VALUES" title="What we hold ourselves to." />
             <IconTiles items={VALUES} columns={4} />
           </div>
