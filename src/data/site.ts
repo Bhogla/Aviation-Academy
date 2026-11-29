@@ -1,0 +1,153 @@
+/**
+ * Single source of truth for all contact, founder, stats, and batch data.
+ * Edit ONLY this file — never hardcode these values in components or pages.
+ */
+
+// ── Batch dates ─────────────────────────────────────────────────────────────
+// Set a date string (e.g. "15 January 2027") to show the AnnouncementBar.
+// Leave null to hide the bar entirely.
+export const BATCH_DATES = {
+  cpl: null as string | null,        // ⚠️ TODO: confirm with client
+  cpss: null as string | null,       // ⚠️ TODO: confirm with client
+  cabinCrew: null as string | null,  // ⚠️ TODO: confirm with client
+  groundStaff: null as string | null, // ⚠️ TODO: confirm with client
+} as const;
+
+// ── Organisation ────────────────────────────────────────────────────────────
+export const ORG = {
+  name: 'Future Wings Aviation Academy',
+  shortName: 'Future Wings',
+  legalName: 'Future Wings Aviation Pvt. Limited',
+  tagline: '…where dreams take flight',
+  type: 'Pilot preparation, mentorship and aviation career training institute (not a flying school)',
+  url: 'https://www.futurewingsavn.com',
+} as const;
+
+// ── Contact ──────────────────────────────────────────────────────────────────
+export const CONTACT = {
+  addressFull:
+    '363, Chakkitola Road, Near Solitaire Heights Apartment, Dehradun, Uttarakhand 248001',
+  addressOneLine: '363 Chakkitola Road, Dehradun 248001',
+  phone1: '+91 86790 30325',
+  phone1Tel: 'tel:+918679030325',
+  phone2: '+91 86790 30326',
+  phone2Tel: 'tel:+918679030326',
+  whatsapp: '+91 86790 30325', // ⚠️ TODO: confirm this is the correct WhatsApp number
+  whatsappNumber: '918679030325', // used in wa.me links (no +, no spaces)
+  email: 'futurewingsaviationinfo@gmail.com', // ⚠️ TODO: confirm
+  hours: 'Monday to Saturday, 9:00 AM to 6:00 PM',
+  hoursShort: 'Mon–Sat, 9 AM – 6 PM',
+  /** Exact Google Maps listing (from the academy's location QR code). Opens the app on phones. */
+  googleMapsUrl: 'https://maps.app.goo.gl/iWXDrkmYoKNrM7pSA' as string | null,
+  /** Pin of the Google Maps listing "Future Wings Aviation Academy" */
+  geo: { lat: 30.3041083, lng: 78.0071458 },
+  /** Embeddable map centred on the exact pin */
+  mapEmbedUrl: 'https://maps.google.com/maps?q=30.3041083,78.0071458&z=17&hl=en&output=embed',
+  /** QR code that opens googleMapsUrl */
+  mapQr: '/images/location-qr.svg',
+  nearestAirport: 'Jolly Grant Airport, Dehradun (DED)',
+} as const;
+
+// ── Social profiles ──────────────────────────────────────────────────────────
+// Set to null until confirmed; null values are hidden in the footer
+export const SOCIALS = {
+  instagram: null as string | null, // ⚠️ TODO: confirm full URL for @futurewingsaviationacademy
+  youtube: null as string | null,   // ⚠️ TODO: confirm full URL for @futurewingsaviationacademy
+  facebook: null as string | null,  // ⚠️ TODO: confirm full URL for /futurewingsaviation
+  linkedin: null as string | null,  // ⚠️ TODO: confirm
+} as const;
+
+// ── Founder ──────────────────────────────────────────────────────────────────
+export const FOUNDER = {
+  displayName: 'Wing Commander Rohit Sir',
+  role: 'Founder & Director',
+  credential: 'Ex-Wing Commander, Indian Air Force · 20+ years in flying operations',
+  bio: 'A seasoned aviation professional with a rare blend of military and commercial flying experience.',
+  studentsMentored: '600+',
+  teamExperience: '7–8 years of experience in pilot training and mentorship',
+  image: {
+    src: '/images/founder/wing-commander-rohit-sir-800.webp',
+    avatar: '/images/founder/wing-commander-rohit-sir-avatar-400.webp',
+    srcSet:
+      '/images/founder/wing-commander-rohit-sir-480.webp 480w,' +
+      '/images/founder/wing-commander-rohit-sir-800.webp 800w,' +
+      '/images/founder/wing-commander-rohit-sir-1200.webp 1200w',
+    width: 1426,
+    height: 1313,
+    alt: 'Wing Commander Rohit Sir, Founder and Director of Future Wings Aviation Academy, in pilot uniform',
+  },
+} as const;
+
+// ── Stats strip ──────────────────────────────────────────────────────────────
+export interface Stat {
+  value: string;
+  symbol: string;
+  label: string;
+}
+
+export const STATS: Stat[] = [
+  { value: '600', symbol: '+', label: 'Students Trained' },
+  { value: '85', symbol: '%', label: 'First-Attempt Success Rate' },
+  { value: '4.8', symbol: '', label: 'Rated by Students' },
+  { value: '5', symbol: '+', label: 'Years of Industry Experience' },
+];
+
+// ── WhatsApp pre-fill messages ───────────────────────────────────────────────
+export const WA_MESSAGES = {
+  default: "Hi Future Wings, I'd like to know more about your courses.",
+  cpl: 'Hi, I\'m interested in the Commercial Pilot (CPL) programme. Please share details.',
+  a320: "Hi, I'd like to know about the A320 Cadet / First Officer pathway.",
+  cpss: 'Hi, I want to join CPSS coaching. When is the next batch?',
+  cabinCrew: "Hi, I'm interested in the Cabin Crew course. Please share details.",
+  groundStaff: "Hi, I'm interested in the Airport Ground Staff course. Please share details.",
+} as const;
+
+// ── Announcement bar ─────────────────────────────────────────────────────────
+export function getAnnouncementBarText(): string | null {
+  if (!BATCH_DATES.cpl) return null;
+  return `Next CPL ground school batch starts ${BATCH_DATES.cpl}. Limited seats.`;
+}
+
+// ── Flying school partners (carousel) ───────────────────────────────────────
+export interface Partner {
+  name: string;
+  file: string; // filename in /public/images/partners/
+  alt: string;
+  /** Logo has its own dark/grey background: show in colour, never grayscale */
+  keepColour?: boolean;
+}
+
+export const PARTNERS: Partner[] = [
+  { name: 'IGRUA', file: 'igrua-indira-gandhi-rashtriya-uran-akademi.webp', alt: 'IGRUA, Indira Gandhi Rashtriya Uran Akademi' },
+  { name: 'GATI Bhubaneswar', file: 'gati-bhubaneswar.webp', alt: 'GATI Flying Academy, Bhubaneswar' },
+  { name: 'Delhi Flying Club', file: 'delhi-flying-club.webp', alt: 'Delhi Flying Club' },
+  { name: 'Bombay Flying Club', file: 'bombay-flying-club.webp', alt: 'Bombay Flying Club' },
+  { name: 'Madhya Pradesh Flying Club', file: 'madhya-pradesh-flying-club.webp', alt: 'Madhya Pradesh Flying Club' },
+  { name: 'Bihar Flying Club', file: 'bihar-flying-club.webp', alt: 'Bihar Flying Club' },
+  { name: 'Rajiv Gandhi Aviation Academy', file: 'rajiv-gandhi-aviation-academy.webp', alt: 'Rajiv Gandhi Aviation Academy' },
+  { name: 'Carver Aviation', file: 'carver-aviation.webp', alt: 'Carver Aviation' },
+  { name: 'Chimes Aviation Academy', file: 'chimes-aviation-academy.webp', alt: 'Chimes Aviation Academy' },
+  { name: 'Orient Flight School', file: 'orient-flight-school.webp', alt: 'Orient Flight School, Mysore' },
+  { name: 'Avyanna Aviation Academy', file: 'avyanna-aviation-academy.webp', alt: 'Avyanna Aviation Academy' },
+  { name: 'Flytech Aviation Academy', file: 'flytech-aviation-academy.webp', alt: 'Flytech Aviation Academy' },
+  { name: 'Vision Flying Training Institute', file: 'vision-flying-training-institute.webp', alt: 'Vision Flying Training Institute' },
+  { name: 'FSTC', file: 'fstc-flight-simulation-technique-centre.webp', alt: 'FSTC, Flight Simulation Technique Centre' },
+];
+
+// ── Official bank account (approved, from the previous website) ─────────────
+export const BANK = {
+  accountName: 'Future Wings Aviation Pvt. Limited',
+  bank: 'HDFC Bank',
+  branch: 'Dehradun',
+  accountNumber: '50200122209882',
+  ifsc: 'HDFC0001399',
+  customerId: '360951928',
+} as const;
+
+// ── Getting to Dehradun ─────────────────────────────────────────────────────
+export const TRAVEL = [
+  { mode: 'By air', text: 'Jolly Grant Airport (DED) has direct flights from Delhi, Mumbai, Bengaluru and other major cities.' }, // ⚠️ verify routes
+  { mode: 'By train', text: 'Dehradun railway station connects to Delhi and other major cities.' },
+  { mode: 'By road', text: 'About 5 to 6 hours from Delhi by car or bus.' }, // ⚠️ verify
+  { mode: 'Staying here', text: 'We help outstation students find safe PG accommodation near the academy.' },
+] as const;

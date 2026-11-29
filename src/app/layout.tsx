@@ -1,0 +1,72 @@
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import './globals.css';
+import ClientShell from '@/components/ClientShell';
+import JsonLd from '@/components/page/JsonLd';
+import { ORGANIZATION_SCHEMA } from '@/lib/schema';
+
+const sora = localFont({
+  src: [
+    { path: '../fonts/sora-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/sora-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-sora',
+  display: 'swap',
+});
+
+const inter = localFont({
+  src: '../fonts/inter-latin.woff2',
+  variable: '--font-inter',
+  display: 'swap',
+  weight: '100 900',
+});
+
+const jetbrains = localFont({
+  src: '../fonts/jetbrains-mono-latin-500-normal.woff2',
+  weight: '500',
+  variable: '--font-jetbrains',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Future Wings Aviation Academy, Dehradun · Pilot Training',
+    template: '%s · Future Wings',
+  },
+  description:
+    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by an ex-IAF Wing Commander. Online and offline batches.',
+  metadataBase: new URL('https://www.futurewingsavn.com'),
+  openGraph: {
+    siteName: 'Future Wings Aviation Academy',
+    locale: 'en_IN',
+    type: 'website',
+    images: [{ url: '/images/hero/hero-poster.webp', width: 1440, height: 1024, alt: 'Aircraft wing above the clouds' }],
+  },
+  robots: { index: true, follow: true },
+};
+
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html
+      lang="en"
+      className={`${sora.variable} ${inter.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        <meta name="theme-color" content="#183961" />
+        <JsonLd data={ORGANIZATION_SCHEMA} />
+      </head>
+      <body>
+        {/* Skip to main content */}
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
+
+        <ClientShell>{children}</ClientShell>
+      </body>
+    </html>
+  );
+}

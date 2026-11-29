@@ -1,0 +1,19 @@
+{
+  "placeholder": false,
+  "source": "hero video v2 (Google Flow, 1280x720, 24fps)",
+  "duration": 19.13,
+  "desktop": {
+    "count": 287,
+    "width": 1280,
+    "height": 720,
+    "fps": 15,
+    "path": "/hero-flight/desktop/frame_%04d.webp"
+  },
+  "mobile": {
+    "count": 191,
+    "width": 960,
+    "height": 540,
+    "fps": 10,
+    "path": "/hero-flight/mobile/frame_%04d.webp"
+  }
+}

@@ -1,0 +1,217 @@
+import { PlaneTakeoff, Route, Gauge, Moon, Brain, Joystick, GraduationCap, BadgeCheck } from 'lucide-react';
+import Image from 'next/image';
+import Callout from '@/components/page/Callout';
+import CheckList from '@/components/page/CheckList';
+import { A320_PAY } from '@/data/coursePages';
+
+/** CPL: the four DGCA flying-hour minimums as stat tiles. */
+export function CplHours() {
+  const tiles = [
+    { icon: PlaneTakeoff, value: '100', label: 'hours as pilot-in-command' },
+    { icon: Route, value: '20', label: 'hours cross-country (PIC)' },
+    { icon: Gauge, value: '10', label: 'hours instrument flying' },
+    { icon: Moon, value: '5', label: 'hours night flying' },
+  ];
+  return (
+    <div className="overflow-hidden rounded-[var(--radius-xl)] text-white" style={{ background: 'var(--grad-altitude)' }}>
+      <div className="grid gap-8 p-6 md:p-10 lg:grid-cols-[1fr_2fr] lg:items-center">
+        <div>
+          <p className="type-kicker text-sky-300">FLYING PHASE</p>
+          <p className="type-h3 mt-2 text-white">200 hours, broken down</p>
+          <p className="type-small mt-2 text-navy-200 text-pretty">
+            The DGCA minimums you complete at your partner flying school after clearing your exams.
+          </p>
+        </div>
+        <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {tiles.map(({ icon: Icon, value, label }) => (
+            <div key={label} className="rounded-[var(--radius-lg)] border border-white/10 bg-white/5 p-4">
+              <Icon size={18} className="text-sky-300" aria-hidden />
+              <dd className="type-stat mt-3 text-white">{value}</dd>
+              <dt className="mt-1 text-xs text-navy-200">{label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
+/** A320: Cadet vs Direct Entry route cards. */
+export function A320Routes() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+      <div className="flex flex-col rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)] md:p-8">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100">
+          <GraduationCap size={20} className="text-sky-700" aria-hidden />
+        </span>
+        <p className="type-kicker mt-5 text-sky-700">FOR ASPIRING PILOTS</p>
+        <h3 className="type-h3 mt-1 text-navy-700">Cadet Pilot Programme</h3>
+        <p className="type-body mt-3 text-ink-muted text-pretty">
+          A structured 24-month journey from selection, through integrated flight training, to your first day as a First
+          Officer. You receive a monthly stipend from day one.
+        </p>
+        <p className="mt-auto pt-6 type-small font-semibold text-navy-700">Age 18 to 29 at the time of application.</p>
+      </div>
+      <div className="flex flex-col rounded-[var(--radius-xl)] p-6 text-white md:p-8" style={{ background: 'var(--grad-altitude)' }}>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
+          <BadgeCheck size={20} className="text-sky-300" aria-hidden />
+        </span>
+        <p className="type-kicker mt-5 text-sky-300">FOR LICENSED PILOTS</p>
+        <h3 className="type-h3 mt-1 text-white">Direct Entry A320 First Officer</h3>
+        <p className="type-body mt-3 text-navy-200 text-pretty">
+          For CPL and ATPL holders who already meet Airbus flight-hour and type requirements. Join straight into a First
+          Officer role with a tax-free package.
+        </p>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[var(--radius-lg)] bg-white/5 p-4">
+            <p className="type-kicker text-sky-300">ROUTE A</p>
+            <p className="type-small mt-1 text-navy-100">2,000 total hrs · 1,500 multi-crew glass · 500 on A320</p>
+          </div>
+          <div className="rounded-[var(--radius-lg)] bg-white/5 p-4">
+            <p className="type-kicker text-sky-300">ROUTE B</p>
+            <p className="type-small mt-1 text-navy-100">1,500 total hrs · 1,000 on A320 family</p>
+          </div>
+        </div>
+        <p className="mt-4 type-small text-navy-200">Under 50 years of age on the joining date.</p>
+      </div>
+    </div>
+  );
+}
+
+/** A320: rising pay bars + direct entry package + disclaimer. */
+export function A320Pay() {
+  const max = Math.max(...A320_PAY.map((p) => p.amount));
+  return (
+    <div className="space-y-6">
+      <div className="rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)] md:p-8">
+        <p className="type-h4 text-navy-700">Cadet pay progression (monthly)</p>
+        <ol className="mt-8 grid h-72 grid-cols-4 items-end gap-3 md:gap-6">
+          {A320_PAY.map((p) => (
+            <li key={p.stage} className="flex h-full flex-col justify-end">
+              <span className="mb-2 text-center font-mono text-xs font-medium text-navy-700 md:text-sm">
+                {p.amount.toLocaleString('en-IN')}
+              </span>
+              <span
+                className="block w-full rounded-t-[var(--radius-md)]"
+                style={{ height: `${(p.amount / max) * 100}%`, background: 'var(--grad-swoosh)' }}
+              />
+            </li>
+          ))}
+        </ol>
+        <ol className="mt-3 grid grid-cols-4 gap-3 md:gap-6">
+          {A320_PAY.map((p) => (
+            <li key={p.stage} className="text-center text-xs text-ink-muted">
+              {p.stage}
+            </li>
+          ))}
+        </ol>
+        <ul className="mt-6 space-y-1 border-t border-line pt-5">
+          {A320_PAY.map((p) => (
+            <li key={p.stage} className="type-small text-ink-muted">
+              <span className="font-medium text-navy-700">{p.stage}:</span> {p.label}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs text-ink-muted">LST: Line Skills Training. LFUS: Line Flying Under Supervision. Figures in AED.</p>
+      </div>
+      <div className="rounded-[var(--radius-xl)] p-6 text-white md:p-8" style={{ background: 'var(--grad-altitude)' }}>
+        <p className="type-kicker text-sky-300">DIRECT ENTRY PACKAGE</p>
+        <p className="type-h2 mt-2 text-white">Up to ~AED 513,732 / year</p>
+        <p className="type-body mt-2 max-w-2xl text-navy-200 text-pretty">
+          Based on about 75 flying hours a month, including basic salary, flying pay, housing and allowances.
+        </p>
+      </div>
+      <Callout variant="note">
+        Figures shown are published recruitment and salary information for the advertised pathways and may change with
+        airline policy, flying hours, allowances and contract terms. Selection is decided by the airline.
+      </Callout>
+    </div>
+  );
+}
+
+/** CPSS: the one-attempt warning. */
+export function CpssWarning() {
+  return (
+    <Callout variant="warning" title="You get one attempt in your life.">
+      <p>If you don&apos;t clear CPSS, you can never apply for a flying branch again.</p>
+      <p>If you clear it but don&apos;t make the final merit list, you stay CPSS-qualified for future attempts.</p>
+    </Callout>
+  );
+}
+
+/** CPSS: the two parts of the test. */
+export function CpssParts() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+      <div className="rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)] md:p-8">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100">
+            <Brain size={20} className="text-sky-700" aria-hidden />
+          </span>
+          <div>
+            <p className="type-kicker text-sky-700">PART 1</p>
+            <h3 className="type-h4 text-navy-700">Cognitive ability test</h3>
+          </div>
+        </div>
+        <p className="type-small mt-4 text-ink-muted">Computer-based multiple-choice questions</p>
+        <CheckList
+          className="mt-4"
+          items={[
+            'Instrument reading: compass, airspeed, altimeter, attitude, vertical speed and turn coordinator',
+            "Aircraft position: working out what the aircraft is doing from its instruments",
+            'Spatial ability and spatial visualisation in 2D and 3D',
+            'Numerical reasoning',
+            'Verbal and non-verbal reasoning',
+          ]}
+        />
+      </div>
+      <div className="rounded-[var(--radius-xl)] p-6 text-white md:p-8" style={{ background: 'var(--grad-altitude)' }}>
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
+            <Joystick size={20} className="text-sky-300" aria-hidden />
+          </span>
+          <div>
+            <p className="type-kicker text-sky-300">PART 2</p>
+            <h3 className="type-h4 text-white">Psychomotor test</h3>
+          </div>
+        </div>
+        <p className="type-small mt-4 text-navy-200">On a machine with joystick and rudder pedals</p>
+        <CheckList
+          className="mt-4"
+          variant="light"
+          items={[
+            'Hand-eye-foot coordination while tracking targets',
+            'Several tasks running at the same time',
+            'Repeated trials that reward calm, steady control',
+          ]}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Cabin crew: mentorship block with the trainer photo. */
+export function CabinMentorship() {
+  return (
+    <div className="grid items-center gap-8 overflow-hidden rounded-[var(--radius-xl)] border border-line bg-cloud md:grid-cols-[1fr_1.3fr]">
+      <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[320px]">
+        <Image
+          src="/images/photos/faculty-02-cabin-trainer-classroom.webp"
+          alt="Cabin crew trainer at Future Wings Aviation Academy"
+          fill
+          sizes="(min-width:768px) 40vw, 100vw"
+          className="object-cover"
+          style={{ objectPosition: 'center 30%' }}
+        />
+      </div>
+      <div className="p-6 md:p-8 md:pl-0">
+        <p className="type-kicker text-sky-700">MENTORSHIP</p>
+        <h3 className="type-h3 mt-1 text-navy-700">Learn from people who&apos;ve worked the aisle.</h3>
+        <p className="type-body mt-3 text-ink-muted text-pretty">
+          You&apos;ll be mentored by experienced cabin crew who know what assessors look for. Their guidance is practical
+          and specific, so you can clear airline assessment rounds with confidence.
+        </p>
+      </div>
+    </div>
+  );
+}
