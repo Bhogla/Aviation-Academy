@@ -90,12 +90,18 @@ export function useFrameSequence({
   const paint = useCallback(
     (img: FrameImage, ctx: CanvasRenderingContext2D, cw: number, ch: number) => {
       const { w: iw, h: ih } = sizeOf(img);
+      // A closed ImageBitmap (frame set switched) reports 0×0. Never draw it.
+      if (!iw || !ih) return;
       const scale = Math.max(cw / iw, ch / ih);
       const w = iw * scale;
       const h = ih * scale;
       const x = (cw - w) * focus.current;
       const y = (ch - h) / 2;
-      ctx.drawImage(img as CanvasImageSource, x, y, w, h);
+      try {
+        ctx.drawImage(img as CanvasImageSource, x, y, w, h);
+      } catch {
+        // Drawing must never take the page down (e.g. a frame released mid-resize).
+      }
     },
     []
   );
@@ -149,6 +155,20 @@ export function useFrameSequence({
     },
     [count, paint]
   );
+
+  // ── Keep the same scene when the frame set changes (desktop 191 ↔ phone 96) ──
+  const prevCount = useRef(count);
+  useEffect(() => {
+    const prev = prevCount.current;
+    if (prev !== count && prev > 1 && count > 1) {
+      const ratio = (count - 1) / (prev - 1);
+      current.current = Math.min(count - 1, current.current * ratio);
+      target.current = Math.min(count - 1, target.current * ratio);
+      lastDrawnI.current = -1;
+      lastDrawnT.current = -1;
+    }
+    prevCount.current = count;
+  }, [count]);
 
   // ── Canvas setup + resize observer ─────────────────────────────────────
   useEffect(() => {
@@ -212,21 +232,32 @@ export function useFrameSequence({
         img.onerror = () => resolve();
       });
 
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    // Frames can time out on slow connections. Try up to 3 times with a short
+    // back-off, then fall back to <img>. A missing frame never breaks the hero:
+    // the nearest loaded frame is shown instead.
     const loadViaBitmap = async (i: number) => {
-      try {
-        const res = await fetchLow(url(i + 1));
-        if (!res.ok || cancelled) return;
-        const blob = await res.blob();
+      for (let attempt = 0; attempt < 3; attempt++) {
         if (cancelled) return;
-        const bmp = await createImageBitmap(blob);
-        if (cancelled) {
-          bmp.close?.();
+        try {
+          const res = await fetchLow(url(i + 1));
+          if (cancelled) return;
+          if (!res.ok) throw new Error(String(res.status));
+          const blob = await res.blob();
+          if (cancelled) return;
+          const bmp = await createImageBitmap(blob);
+          if (cancelled) {
+            bmp.close?.();
+            return;
+          }
+          images.current[i] = bmp;
           return;
+        } catch {
+          await wait(800 * (attempt + 1));
         }
-        images.current[i] = bmp;
-      } catch {
-        await loadViaImg(i);
       }
+      if (!cancelled) await loadViaImg(i);
     };
 
     const load = async (i: number) => {
@@ -325,7 +356,10 @@ export function useFrameSequence({
     return () => {
       cancelled = true;
       pumpRef.current = null;
-      for (const img of images.current) {
+      const old = images.current;
+      // Empty the list first so nothing can draw a frame we're about to release.
+      images.current = [];
+      for (const img of old) {
         if (img && !(img instanceof HTMLImageElement)) (img as ImageBitmap).close?.();
       }
     };

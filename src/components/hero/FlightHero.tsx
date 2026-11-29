@@ -59,7 +59,13 @@ function ScrollHero() {
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
-    const set = () => setMobile(mq.matches);
+    const set = () =>
+      setMobile((prev) => {
+        // Switching frame sets (window resized across 767px): show the poster
+        // again until the first frame of the new set has been drawn.
+        if (prev !== null && prev !== mq.matches) setReady(false);
+        return mq.matches;
+      });
     set();
     mq.addEventListener('change', set);
     return () => mq.removeEventListener('change', set);
