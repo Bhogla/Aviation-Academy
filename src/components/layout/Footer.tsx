@@ -3,6 +3,11 @@ import Image from 'next/image';
 import { MapPin, Phone, Mail, Clock, Instagram, Youtube, Facebook, Linkedin } from 'lucide-react';
 import { ORG, CONTACT, SOCIALS } from '@/data/site';
 import { PUBLISHED_COURSES } from '@/data/courses';
+import FlyingPlane from '@/components/page/FlyingPlane';
+
+// Finish the fly-in once the plane is fully on screen: the footer ends the page,
+// so it can never scroll up to the middle of the viewport.
+const PLANE_OFFSET: ['start end', 'end end'] = ['start end', 'end end'];
 
 const currentYear = new Date().getFullYear();
 
@@ -30,7 +35,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
 
           {/* Column 1: Brand */}
-          <div className="space-y-5">
+          <div className="space-y-5 lg:col-start-1 lg:row-start-1">
             <Image
               src="/images/logo/logo-on-dark-360.webp"
               alt="Future Wings Aviation Academy"
@@ -69,7 +74,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Courses */}
-          <div>
+          <div className="lg:col-start-2 lg:row-start-1">
             <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Courses</h3>
             <ul className="space-y-2.5">
               {PUBLISHED_COURSES.map((course) => (
@@ -85,8 +90,14 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Same fly-in plane as the About page. On desktop it fills the space under
+              Brand + Courses, beside the taller Quick links and Contact columns. */}
+          <div className="overflow-x-clip sm:col-span-2 lg:col-start-1 lg:row-start-2 lg:self-end">
+            <FlyingPlane maxWidthClass="max-w-xl" offset={PLANE_OFFSET} />
+          </div>
+
           {/* Column 3: Quick links */}
-          <div>
+          <div className="lg:col-start-3 lg:row-start-1 lg:row-span-2">
             <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
               {QUICK_LINKS.map((link) => (
@@ -103,7 +114,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Contact */}
-          <div>
+          <div className="lg:col-start-4 lg:row-start-1 lg:row-span-2">
             <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Visit or Call</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">

@@ -11,7 +11,19 @@ interface FlyingPlaneProps {
   width?: number;
   height?: number;
   className?: string;
+  /** Width cap for the plane itself (Tailwind max-w-* class). */
+  maxWidthClass?: string;
+  /**
+   * When the fly-in starts and finishes, as Framer Motion scroll offsets.
+   * Default: starts as the plane enters the bottom of the screen, lands at the centre.
+   * Near the end of a page use an earlier finish (e.g. 'start 0.6') so it always lands.
+   */
+  offset?: ScrollOffset;
 }
+
+type ScrollOffset = NonNullable<Parameters<typeof useScroll>[0]>['offset'];
+
+const DEFAULT_OFFSET: ScrollOffset = ['start end', 'center center'];
 
 /**
  * Decorative plane that flies in from the left as the section scrolls into view,
@@ -21,15 +33,17 @@ interface FlyingPlaneProps {
 export default function FlyingPlane({
   src = '/images/about/plane.webp',
   width = 1600,
-  height = 381,
+  height = 380,
   className,
+  maxWidthClass = 'max-w-4xl',
+  offset = DEFAULT_OFFSET,
 }: FlyingPlaneProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const [failed, setFailed] = useState(false);
 
   // 0 when the plane's box enters at the bottom of the screen, 1 when it reaches the centre.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset });
   const p = useSpring(scrollYProgress, { stiffness: 110, damping: 28, mass: 0.4 });
 
   const x = useTransform(p, [0, 1], ['-55vw', '0vw']);
@@ -44,7 +58,7 @@ export default function FlyingPlane({
     <div ref={ref} className={cn('pointer-events-none relative select-none', className)} aria-hidden>
       <m.div
         style={reduce ? undefined : { x, y, rotate, scale, opacity }}
-        className="mx-auto w-full max-w-4xl will-change-transform"
+        className={cn('mx-auto w-full will-change-transform', maxWidthClass)}
       >
         <m.div
           animate={reduce ? undefined : { y: [0, -10, 0] }}
