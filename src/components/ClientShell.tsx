@@ -5,8 +5,7 @@ import { LazyMotion, domAnimation, MotionConfig } from 'framer-motion';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import WhatsAppFloat from '@/components/layout/WhatsAppFloat';
-import CallFloat from '@/components/layout/CallFloat';
+import FloatingActions from '@/components/layout/FloatingActions';
 import { EnquiryProvider, useEnquiry } from '@/components/enquiry/EnquiryProvider';
 import { LenisProvider } from '@/components/motion/LenisProvider';
 import { captureUtm } from '@/lib/utm';
@@ -41,8 +40,7 @@ export default function ClientShell({ children }: ClientShellProps) {
             </main>
 
             <Footer />
-            <WhatsAppFloat />
-            <CallFloat />
+            <FloatingActions />
           </EnquiryProvider>
         </LenisProvider>
       </MotionConfig>

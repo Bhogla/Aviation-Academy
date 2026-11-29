@@ -135,8 +135,12 @@ export default function Modal({
             initial="hidden"
             animate="visible"
             exit="exit"
+            // Lenis is paused while a modal is open and swallows wheel events;
+            // this attribute lets the panel scroll natively so the whole form
+            // (including the submit button) is reachable on short screens.
+            data-lenis-prevent
             className={cn(
-              'relative z-10 bg-canvas w-full overflow-y-auto',
+              'relative z-10 bg-canvas w-full overflow-y-auto overscroll-contain',
               variant === 'modal'
                 ? 'max-w-lg rounded-[var(--radius-xl)] shadow-[var(--shadow-lg)] max-h-[90dvh]'
                 : 'rounded-t-[var(--radius-xl)] shadow-[var(--shadow-lg)] max-h-[92dvh]',
