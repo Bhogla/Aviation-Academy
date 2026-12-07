@@ -423,7 +423,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     meta: {
       title: 'Cabin Crew Course in Dehradun',
       description:
-        '5–6 month cabin crew training: grooming, airline interview prep, service and safety. Age 18–26, 10+2 pass. 100% placement assistance.',
+        '5–6 month cabin crew training: grooming, airline interview prep, service and safety. Age 18–27, 10+2 pass. 100% placement assistance.',
     },
     hero: {
       kicker: '5–6 MONTHS · AIRLINE INTERVIEW READY',
@@ -434,7 +434,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     },
     glance: [
       { icon: Clock, label: 'Duration', value: '5–6 months' },
-      { icon: Users, label: 'Age', value: '18–26 years' },
+      { icon: Users, label: 'Age', value: '18–27 years' },
       { icon: GraduationCap, label: 'Qualification', value: '10+2 pass' },
       { icon: Briefcase, label: 'Placement', value: '100% assistance' },
     ],
@@ -446,7 +446,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     },
     eligibility: {
       title: 'Eligibility',
-      items: ['Age 18 to 26 years.', '10+2 pass from any recognised board.', 'Fluent communication in English and Hindi.', 'Well-groomed, with a positive attitude.'],
+      items: ['Age 18 to 27 years.', '10+2 pass from any recognised board.', 'Fluent communication in English and Hindi.', 'Well-groomed, with a positive attitude.'],
       note: 'Airlines also have height, weight and medical standards. We check these with you on your counselling call.',
     },
     curriculum: {

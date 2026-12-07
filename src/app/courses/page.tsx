@@ -53,7 +53,7 @@ const COMPARE: Record<CourseId, { bestFor: string; duration: string; age: string
   'cabin-crew': {
     bestFor: 'Flying as a flight attendant',
     duration: '5–6 months',
-    age: '18–26',
+    age: '18–27',
     education: '10+2',
     mode: 'Dehradun',
     fee: 'On counselling call',

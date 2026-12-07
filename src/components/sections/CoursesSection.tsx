@@ -48,7 +48,7 @@ const ALL_COURSE_CARDS = [
   {
     id: 'cabin-crew',
     featured: false,
-    meta: '5–6 MONTHS · AGE 18–26',
+    meta: '5–6 MONTHS · AGE 18–27',
     desc: 'Grooming, service, safety and airline interview practice until you are confident.',
     bullets: [],
     link: '/courses/cabin-crew',

@@ -107,13 +107,13 @@ export const COURSES: Course[] = [
     durationLabel: '5–6 MONTHS',
     modeLabel: 'OFFLINE · DEHRADUN',
     eligibilityHighlights: [
-      'Age 18–26 · 10+2 pass from any recognised board',
+      'Age 18–27 · 10+2 pass from any recognised board',
       'Fluent English and Hindi required',
       '100% placement assistance included',
     ],
     feePublic: null, // ⚠️ TODO: confirm fee with client
     iconName: 'Headphones',
-    targetAgeRange: '18–26',
+    targetAgeRange: '18–27',
     audience: 'Students who want a career as a flight attendant with an airline',
     published: true,
     image: {
