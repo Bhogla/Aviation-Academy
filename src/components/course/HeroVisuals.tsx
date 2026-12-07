@@ -1,38 +1,29 @@
 import Image from 'next/image';
 import { Shield, Plane } from 'lucide-react';
 import { FOUNDER } from '@/data/site';
+import FounderPhoto from '@/components/people/FounderPhoto';
 import { cn } from '@/lib/cn';
 
 /** Founder cut-out standing on a soft sky panel (used on the CPL hero). */
 export function FounderPanel({ caption = 'Mentored by an ex-IAF Wing Commander' }: { caption?: string }) {
   return (
-    <div className="relative mx-auto mt-6 w-full max-w-md lg:mt-0">
-      <div className="relative aspect-[5/4] overflow-visible">
-        <div
-          className="absolute inset-x-0 bottom-0 top-[12%] rounded-[var(--radius-xl)]"
-          style={{ background: 'linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%)' }}
-        />
-        <div className="absolute left-1/2 top-[14%] aspect-square w-[62%] -translate-x-1/2 rounded-full border-[18px] border-white/60" />
-        <Image
-          src={FOUNDER.image.src}
-          alt={FOUNDER.image.alt}
-          width={800}
-          height={737}
-          priority
-          sizes="(min-width:1024px) 448px, 90vw"
-          className="absolute bottom-0 left-1/2 z-10 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
-        />
-        <div className="absolute -bottom-5 left-4 z-20 flex items-center gap-3 rounded-[var(--radius-lg)] bg-canvas px-4 py-3 shadow-[var(--shadow-md)]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100">
-            <Shield size={16} className="text-sky-700" aria-hidden />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-sm font-semibold text-navy-700">{FOUNDER.displayName}</span>
-            <span className="block text-xs text-ink-muted">{caption}</span>
-          </span>
-        </div>
-      </div>
-    </div>
+    <FounderPhoto
+      className="mt-6 lg:mt-0"
+      chips={[
+        {
+          position: 'bottom-left',
+          icon: <Shield size={16} className="text-sky-700" aria-hidden />,
+          primary: FOUNDER.displayName,
+          secondary: caption,
+        },
+      ]}
+      mobileChip={{
+        position: 'bottom-left',
+        icon: <Shield size={16} className="text-sky-700" aria-hidden />,
+        primary: FOUNDER.displayName,
+        secondary: caption,
+      }}
+    />
   );
 }
 
