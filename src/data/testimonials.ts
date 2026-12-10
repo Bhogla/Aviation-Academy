@@ -18,7 +18,7 @@ export const TESTIMONIALS: Testimonial[] = [
     shortText:
       'Since my childhood, I have been fascinated by aircraft. The sight of pilots walking confidently in their uniforms used to fill me with awe and a burning desire: one day, that will be me. Today, I’m proud to say that dream is my reality.',
     fullText:
-      'Since my childhood, I have been fascinated by aircraft and always felt a magnetic pull toward airports. The sight of pilots walking confidently in their uniforms used to fill me with awe and a burning desire: one day, that will be me. Today, I’m proud to say that dream is my reality.\n\nNone of this would have been possible without the unwavering support of my family, who believed in me even on the days I doubted myself. My journey truly took shape when I joined Future Wings Aviation Academy, where my childhood dream of flying finally began to take flight, quite literally.\n\nIt was here that I had the privilege of being guided by Rohit Sir, whose mentorship changed everything for me. His depth of knowledge, patience, and experience of aviation pushed me to become not just a better pilot, but a better aviation professional overall.\n\nAfter completing my CPL, I went on to complete my type rating on the A320, and today I have the honor of flying for Air India.',
+      'Since my childhood, I have been fascinated by aircraft and always felt a magnetic pull toward airports. The sight of pilots walking confidently in their uniforms used to fill me with awe and a burning desire: one day, that will be me. Today, I’m proud to say that dream is my reality.\n\nNone of this would have been possible without the unwavering support of my family, who believed in me even on the days I doubted myself. My journey truly took shape when I joined Future Wings Aviation Academy, where my childhood dream of flying finally began to take flight, quite literally.\n\nIt was here that I had the privilege of being guided by Rohit Kadyan, whose mentorship changed everything for me. His depth of knowledge, patience, and experience of aviation pushed me to become not just a better pilot, but a better aviation professional overall.\n\nAfter completing my CPL, I went on to complete my type rating on the A320, and today I have the honor of flying for Air India.',
     photoFile: 'ajay-thakur.jpeg',
     featured: true,
   },
@@ -28,9 +28,9 @@ export const TESTIMONIALS: Testimonial[] = [
     tagline: 'Cleared 3 DGCA papers in first attempt',
     course: 'CPL Ground School',
     shortText:
-      'Future Wings Aviation Academy has truly transformed my aviation journey and I couldn’t be happier with my decision to enroll. I recently appeared for my Meteorology, Regulations, and Navigation exams and managed to clear all three in my very first attempt. Rohit Sir’s teaching style is something else entirely.',
+      'Future Wings Aviation Academy has truly transformed my aviation journey and I couldn’t be happier with my decision to enroll. I recently appeared for my Meteorology, Regulations, and Navigation exams and managed to clear all three in my very first attempt. Rohit Kadyan’s teaching style is something else entirely.',
     fullText:
-      'Future Wings Aviation Academy has truly transformed my aviation journey and I couldn’t be happier with my decision to enroll. I recently appeared for my Meteorology, Regulations, and Navigation exams and managed to clear all three in my very first attempt. Rohit Sir’s teaching style is something else entirely. His notes are incredibly well-structured and his way of breaking down complex concepts makes everything so much easier to grasp.',
+      'Future Wings Aviation Academy has truly transformed my aviation journey and I couldn’t be happier with my decision to enroll. I recently appeared for my Meteorology, Regulations, and Navigation exams and managed to clear all three in my very first attempt. Rohit Kadyan’s teaching style is something else entirely. His notes are incredibly well-structured and his way of breaking down complex concepts makes everything so much easier to grasp.',
     photoFile: null,
     featured: false,
   },

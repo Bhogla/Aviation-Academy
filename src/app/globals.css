@@ -247,6 +247,8 @@ body {
   }
 }
 
+@keyframes progress-fill { from { width: 0% } to { width: 100% } }
+
 /* Hide scrollbars on horizontal carousels / chip rows */
 .scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
 .scrollbar-none::-webkit-scrollbar { display: none; }

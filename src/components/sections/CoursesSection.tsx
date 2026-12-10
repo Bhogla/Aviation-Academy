@@ -40,7 +40,7 @@ const ALL_COURSE_CARDS = [
     id: 'cpss',
     featured: false,
     meta: 'ONE ATTEMPT · MACHINE PRACTICE',
-    desc: 'Prepare for the Air Force, Army and Navy pilot selection test with an ex-IAF Wing Commander.',
+    desc: 'Prepare for the Air Force, Army and Navy pilot selection test with Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
     bullets: [],
     link: '/cpss',
     linkLabel: 'Prepare for CPSS',

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: '%s · Future Wings',
   },
   description:
-    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by an ex-IAF Wing Commander. Online and offline batches.',
+    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
   metadataBase: new URL('https://www.futurewingsavn.com'),
   openGraph: {
     siteName: 'Future Wings Aviation Academy',

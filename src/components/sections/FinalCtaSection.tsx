@@ -83,7 +83,7 @@ export default function FinalCtaSection({
                   className="h-11 w-11 shrink-0 rounded-full bg-sky-100 object-cover object-top"
                 />
                 <p className="type-small text-navy-100">
-                  Every enquiry is handled by Wing Commander Rohit Sir&apos;s team in Dehradun.
+                  Every enquiry is handled by Capt/Wg. Cdr (Retd.) Rohit Kadyan&apos;s team in Dehradun.
                 </p>
               </div>
             </div>

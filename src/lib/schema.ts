@@ -18,7 +18,7 @@ export const ORGANIZATION_SCHEMA = {
   email: CONTACT.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '363 Chakkitola Road, Near Solitaire Heights Apartment',
+    streetAddress: 'GMS Road',
     addressLocality: 'Dehradun',
     addressRegion: 'Uttarakhand',
     postalCode: '248001',
@@ -36,7 +36,7 @@ export const ORGANIZATION_SCHEMA = {
   ],
   founder: {
     '@type': 'Person',
-    name: 'Wing Commander Rohit',
+    name: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan',
     jobTitle: FOUNDER.role,
     image: abs(FOUNDER.image.src),
   },

@@ -90,7 +90,7 @@ export default function LocationSection() {
                 <p className="type-small font-medium text-sky-700">
                   Click to load map
                 </p>
-                <p className="type-small text-ink-muted">363 Chakkitola Road, Dehradun</p>
+                <p className="type-small text-ink-muted">GMS Road, Dehradun</p>
               </button>
             ) : (
               <iframe
@@ -99,7 +99,7 @@ export default function LocationSection() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Future Wings Aviation Academy location on Google Maps"
-                aria-label="Map showing location of Future Wings Aviation Academy at 363 Chakkitola Road, Dehradun"
+                aria-label="Map showing location of Future Wings Aviation Academy at GMS Road, Dehradun"
               />
             )}
           </div>

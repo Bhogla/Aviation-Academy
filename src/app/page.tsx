@@ -15,17 +15,18 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import QuizTeaserSection from '@/components/sections/QuizTeaserSection';
 import FaqSection from '@/components/sections/FaqSection';
 import FinalCtaSection from '@/components/sections/FinalCtaSection';
+import InstagramReelsSection from '@/components/sections/InstagramReelsSection';
 import LocationSection from '@/components/sections/LocationSection';
 
 export const metadata: Metadata = {
   title: 'Future Wings Aviation Academy, Dehradun · Pilot Training',
   description:
-    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by an ex-IAF Wing Commander. Online and offline batches.',
+    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
   alternates: { canonical: 'https://www.futurewingsavn.com' },
   openGraph: {
     title: 'Future Wings Aviation Academy, Dehradun · Pilot Training',
     description:
-      'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by an ex-IAF Wing Commander.',
+      'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
     url: 'https://www.futurewingsavn.com',
     siteName: 'Future Wings Aviation Academy',
     locale: 'en_IN',
@@ -51,6 +52,9 @@ export default function HomePage() {
 
       {/* 3. Founder */}
       <FounderSection />
+
+      {/* 3B. Instagram reels */}
+      <InstagramReelsSection />
 
       {/* 4. Courses */}
       <CoursesSection />

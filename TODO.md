@@ -14,7 +14,7 @@
 - [ ] **Email address** – assumed `futurewingsaviationinfo@gmail.com`. Confirm.
   Edit `CONTACT.email`.
 
-- [ ] **Google Maps embed URL** – generate for 363 Chakkitola Road, Dehradun.
+- [ ] **Google Maps embed URL** – generate for GMS Road, Dehradun.
   Set `CONTACT.googleMapsUrl` in site.ts.
 
 - [ ] **Social profile URLs** – set confirmed handles in `SOCIALS` (site.ts).
@@ -53,9 +53,9 @@
 ## Photography still needed (Phase 2+)
 
 See assets/asset-list.md §3 for the full priority list. Key blockers:
-- [ ] Founder portrait (Wing Commander Rohit Sir) – waist-up, uniform or blazer
+- [ ] Founder portrait (Capt/Wg. Cdr (Retd.) Rohit Kadyan) – waist-up, uniform or blazer
 - [ ] Classroom photo with students (wide shot)
-- [ ] Academy building / entrance at Chakkitola Road
+- [ ] Academy building / entrance at GMS Road
 
 ## Analytics & tracking (Phase 6)
 

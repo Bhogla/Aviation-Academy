@@ -345,13 +345,13 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     meta: {
       title: 'CPSS Coaching in Dehradun · One Attempt, Get It Right',
       description:
-        'You get one CPSS attempt in your life. Machine-style practice, cognitive drills and SSB guidance from an ex-IAF Wing Commander.',
+        'You get one CPSS attempt in your life. Machine-style practice, cognitive drills and SSB guidance from Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
     },
     hero: {
       kicker: 'AIR FORCE · ARMY · NAVY · COAST GUARD',
       title: 'CPSS coaching in Dehradun. One attempt. Get it right.',
       intro:
-        'The Computerised Pilot Selection System decides who flies for India’s armed forces, and you only get one try. Prepare with an ex-IAF Wing Commander and machine-style practice.',
+        "The Computerised Pilot Selection System decides who flies for India’s armed forces, and you only get one try. Prepare with Capt/Wg. Cdr (Retd.) Rohit Kadyan and machine-style practice.",
       primaryLabel: 'Join the Next CPSS Batch',
     },
     glance: [

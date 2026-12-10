@@ -93,8 +93,8 @@ export default function HeroSection() {
               {/* Intro paragraph */}
               <HeroSlot>
                 <p className="type-body-lg mb-8 max-w-xl text-navy-100 text-pretty">
-                  DGCA ground school, CPSS coaching, cabin crew and airport careers. Mentored by an ex-Indian Air
-                  Force Wing Commander.
+                  DGCA ground school, CPSS coaching, cabin crew and airport careers. Mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan,
+                  ex-Indian Air Force.
                 </p>
               </HeroSlot>
 

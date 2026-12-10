@@ -96,7 +96,7 @@ export default function HowToBecomePilotPage() {
               <Clock size={16} className="text-sky-700" aria-hidden /> 8 minute read
             </span>
             <span className="inline-flex items-center gap-2">
-              <PenLine size={16} className="text-sky-700" aria-hidden /> Written by the Future Wings team, led by an ex-IAF Wing Commander
+              <PenLine size={16} className="text-sky-700" aria-hidden /> Written by the Future Wings team, led by Capt/Wg. Cdr (Retd.) Rohit Kadyan
             </span>
           </div>
         }

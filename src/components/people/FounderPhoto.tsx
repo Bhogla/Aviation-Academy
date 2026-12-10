@@ -3,7 +3,7 @@ import { FOUNDER } from '@/data/site';
 import { cn } from '@/lib/cn';
 
 /**
- * Shared Rohit Sir photo panel.
+ * Shared founder photo panel.
  *
  * Style notes (match the CPL course-page hero):
  * - Aspect 5/4 and NO overflow:hidden on the container. The transparent-PNG
@@ -146,5 +146,5 @@ export const DEFAULT_FOUNDER_CHIP: FounderChip = {
   position: 'bottom-left',
   icon: <Shield size={16} className="text-sky-700" aria-hidden />,
   primary: FOUNDER.displayName,
-  secondary: 'Mentored by an ex-IAF Wing Commander',
+  secondary: 'Mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan',
 };

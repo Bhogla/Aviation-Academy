@@ -26,8 +26,8 @@ export const ORG = {
 // ── Contact ──────────────────────────────────────────────────────────────────
 export const CONTACT = {
   addressFull:
-    '363, Chakkitola Road, Near Solitaire Heights Apartment, Dehradun, Uttarakhand 248001',
-  addressOneLine: '363 Chakkitola Road, Dehradun 248001',
+    'GMS Road, Dehradun, Uttarakhand 248001',
+  addressOneLine: 'GMS Road, Dehradun 248001',
   phone1: '+91 86790 30325',
   phone1Tel: 'tel:+918679030325',
   phone2: '+91 86790 30326',
@@ -38,13 +38,13 @@ export const CONTACT = {
   hours: 'Monday to Saturday, 9:00 AM to 6:00 PM',
   hoursShort: 'Mon–Sat, 9 AM – 6 PM',
   /** Exact Google Maps listing (from the academy's location QR code). Opens the app on phones. */
-  googleMapsUrl: 'https://maps.app.goo.gl/iWXDrkmYoKNrM7pSA' as string | null,
+  googleMapsUrl: 'https://maps.app.goo.gl/iWXDrkmYoKNrM7pSA?g_st=ic' as string | null,
   /** Pin of the Google Maps listing "Future Wings Aviation Academy" */
   geo: { lat: 30.3041083, lng: 78.0071458 },
   /** Embeddable map centred on the exact pin */
   mapEmbedUrl: 'https://maps.google.com/maps?q=30.3041083,78.0071458&z=17&hl=en&output=embed',
   /** QR code that opens googleMapsUrl */
-  mapQr: '/images/location-qr.svg',
+  mapQr: '/images/directions-qr.png',
   nearestAirport: 'Jolly Grant Airport, Dehradun (DED)',
 } as const;
 
@@ -59,10 +59,10 @@ export const SOCIALS = {
 
 // ── Founder ──────────────────────────────────────────────────────────────────
 export const FOUNDER = {
-  displayName: 'Wing Commander Rohit Sir',
+  displayName: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan',
   role: 'Founder & Director',
-  credential: 'Ex-Wing Commander, Indian Air Force · 20+ years in flying operations',
-  bio: 'A seasoned aviation professional with a rare blend of military and commercial flying experience.',
+  credential: 'Ex-Indian Air Force · 25 Years of Military & Commercial Flying Experience',
+  bio: 'A seasoned aviation professional with 25 Years of Military & Commercial Flying Experience.',
   studentsMentored: '600+',
   teamExperience: '7–8 years of experience in pilot training and mentorship',
   image: {
@@ -74,7 +74,7 @@ export const FOUNDER = {
       '/images/founder/wing-commander-rohit-sir-1200.webp 1200w',
     width: 1426,
     height: 1313,
-    alt: 'Wing Commander Rohit Sir, Founder and Director of Future Wings Aviation Academy, in pilot uniform',
+    alt: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan, Founder and Director of Future Wings Aviation Academy, in pilot uniform',
   },
 } as const;
 
@@ -150,4 +150,8 @@ export const TRAVEL = [
   { mode: 'By train', text: 'Dehradun railway station connects to Delhi and other major cities.' },
   { mode: 'By road', text: 'About 5 to 6 hours from Delhi by car or bus.' }, // ⚠️ verify
   { mode: 'Staying here', text: 'We help outstation students find safe PG accommodation near the academy.' },
+  { mode: 'From the airport', text: "Jolly Grant Airport is about 30 km from campus — roughly an hour by taxi or app cab. Send us your flight details and we'll help you arrange a pickup." },
+  { mode: 'Planning a campus visit', text: "Walk in any day Mon–Sat, 9 AM to 6 PM. Call ahead and we'll keep a counsellor free so you're not left waiting." },
+  { mode: 'Bring your parents', text: "Most families come together, and that works best. We'll cover fees, batch dates, the CPSS process and education loan options in a single sitting." },
+  { mode: 'What to carry', text: "Bring your 10th and 12th marksheets if you'd like an on-the-spot eligibility check for the CPL or cadet pilot pathway." },
 ] as const;

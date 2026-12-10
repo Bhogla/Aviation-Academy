@@ -24,14 +24,14 @@ import EnquiryButton from '@/components/enquiry/EnquiryButton';
 import Button from '@/components/ui/Button';
 import FounderBlock from '@/components/sections/FounderBlock';
 import CTABand from '@/components/layout/CTABand';
-import { PhotoFrame } from '@/components/course/HeroVisuals';
+import PhotoFrameCarousel from '@/components/course/PhotoFrameCarousel';
 import { FOUNDER, STATS } from '@/data/site';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'About Us | Pilot Preparation Institute in Dehradun',
   description:
-    'Future Wings Aviation Academy is a pilot preparation and mentorship institute in Dehradun, founded by ex-IAF Wing Commander Rohit Sir. Honest counselling, disciplined training.',
+    'Future Wings Aviation Academy is a pilot preparation and mentorship institute in Dehradun, founded by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Honest counselling, disciplined training.',
   alternates: { canonical: abs('/about') },
   openGraph: { url: abs('/about'), title: 'About Future Wings Aviation Academy' },
 };
@@ -105,12 +105,14 @@ export default function AboutPage() {
           </>
         }
         aside={
-          <PhotoFrame
-            src="/images/photos/faculty-02-cabin-trainer-classroom.webp"
-            alt="A ground class in progress at Future Wings Aviation Academy, Dehradun"
-            width={900}
-            height={1200}
-            position="50% 30%"
+          <PhotoFrameCarousel
+            slides={[
+              { src: '/images/about/about-01-classroom.webp', alt: 'Cabin crew trainer in a Future Wings classroom in Dehradun' },
+              { src: '/images/about/about-02-cabin.webp', alt: 'Future Wings student in uniform aboard an aircraft' },
+              { src: '/images/about/about-03-uniform-6e.webp', alt: 'Future Wings cabin crew graduate in uniform' },
+              { src: '/images/about/about-04-uniform-rooftop.webp', alt: 'Future Wings cabin crew student in uniform' },
+              { src: '/images/about/about-05-formal.webp', alt: 'Future Wings student in formal interview attire' },
+            ]}
             chip={{ title: `${FOUNDER.studentsMentored} aspirants mentored`, text: 'Ground classes in Dehradun and live online' }}
           />
         }
@@ -173,12 +175,12 @@ export default function AboutPage() {
           <FounderBlock
             imagePosition="right"
             heading={FOUNDER.displayName}
-            credential={`Ex-Indian Air Force · Military and commercial flying experience · ${FOUNDER.studentsMentored} aspirants mentored`}
+            credential={`Ex-Indian Air Force · 25 Years of Military & Commercial Flying Experience · ${FOUNDER.studentsMentored} aspirants mentored`}
             body={
               <>
                 <p>
-                  Wing Commander Rohit Sir is a seasoned aviation professional with a rare blend of military and
-                  commercial flying experience. He brings the same habits that keep military aircraft safe into every
+                  Capt/Wg. Cdr (Retd.) Rohit Kadyan is a seasoned aviation professional with 25 Years of Military &amp;
+                  Commercial Flying Experience. He brings the same habits that keep military aircraft safe into every
                   Future Wings classroom: preparation, precision and personal responsibility.
                 </p>
                 <p>

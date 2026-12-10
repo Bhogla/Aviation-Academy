@@ -45,7 +45,7 @@ export default function Footer() {
               sizes="160px"
             />
             <p className="type-small text-navy-200 leading-relaxed max-w-[280px]">
-              {ORG.type}. Led by Wing Commander Rohit Sir, ex-Indian Air Force.
+              {ORG.type}. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan, ex-Indian Air Force.
             </p>
             {/* Socials — only render confirmed handles */}
             <div className="flex items-center gap-3">

@@ -10,7 +10,7 @@ import Reveal from '@/components/motion/Reveal';
 const FEATURES = [
   {
     Icon: Shield,
-    title: 'Led by an ex-IAF Wing Commander',
+    title: 'Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan',
     desc: 'Military discipline and real flying experience in every class.',
   },
   {

@@ -14,7 +14,7 @@ export default function MapEmbed() {
     <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] border border-line bg-sky-50 sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[380px]">
       {loaded ? (
         <iframe
-          title="Map: Future Wings Aviation Academy, Chakkitola Road, Dehradun"
+          title="Map: Future Wings Aviation Academy, GMS Road, Dehradun"
           src={CONTACT.mapEmbedUrl}
           className="absolute inset-0 h-full w-full border-0"
           loading="lazy"

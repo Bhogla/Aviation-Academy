@@ -16,7 +16,7 @@ const ONLINE = [
 ];
 
 const OFFLINE = [
-  'Classroom training at 363 Chakkitola Road',
+  'Classroom training at GMS Road, Dehradun',
   'Doubt-clearing in person',
   'PG accommodation support',
   'Calm, focused city, away from metro noise',

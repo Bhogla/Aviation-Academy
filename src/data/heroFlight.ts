@@ -64,7 +64,7 @@ export const FLIGHT_CHAPTERS: FlightChapter[] = [
     time: [0.0, 3.5],
     kicker: 'FUTURE WINGS AVIATION ACADEMY · DEHRADUN',
     title: 'Welcome to Future Wings Aviation Academy',
-    text: 'Scroll to take the tour: the flight deck, the cabin and the airport. Every career, mentored by an ex-Indian Air Force Wing Commander.',
+    text: 'Scroll to take the tour: the flight deck, the cabin and the airport. Every career, mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan, ex-Indian Air Force.',
   },
   {
     id: 'cpl',

@@ -10,7 +10,7 @@ export default function FounderSection() {
           body={
             <>
               <p className="text-pretty">
-                Wing Commander Rohit Sir brings a rare blend of military and commercial flying experience.
+                Capt/Wg. Cdr (Retd.) Rohit Kadyan brings 25 Years of Military &amp; Commercial Flying Experience.
                 In the Air Force, discipline isn&apos;t a poster on the wall. It&apos;s how every flight begins and ends.
               </p>
               <p className="text-pretty">

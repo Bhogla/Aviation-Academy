@@ -5,7 +5,7 @@ import FounderPhoto from '@/components/people/FounderPhoto';
 import { cn } from '@/lib/cn';
 
 /** Founder cut-out standing on a soft sky panel (used on the CPL hero). */
-export function FounderPanel({ caption = 'Mentored by an ex-IAF Wing Commander' }: { caption?: string }) {
+export function FounderPanel({ caption = 'Mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan' }: { caption?: string }) {
   return (
     <FounderPhoto
       className="mt-6 lg:mt-0"

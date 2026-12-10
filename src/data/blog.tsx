@@ -236,7 +236,7 @@ export const BLOG_POSTS: BlogPost[] = [
     summary:
       'CPSS tests instrument reading, spatial reasoning and hand-eye coordination. You get one attempt in your life, so structured practice before your SSB matters.',
     cta: {
-      text: 'Your one attempt deserves proper preparation. Join the next CPSS batch, mentored by an ex-IAF Wing Commander.',
+      text: 'Your one attempt deserves proper preparation. Join the next CPSS batch, mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
       href: '/cpss',
       label: 'See CPSS coaching',
     },

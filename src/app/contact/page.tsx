@@ -1,24 +1,23 @@
 import type { Metadata } from 'next';
-import { Phone, MessageCircle, Mail, MapPin, Clock, Plane, TrainFront, Car, Home, Laptop, ArrowRight } from 'lucide-react';
+import { Phone, MessageCircle, Mail, MapPin, Clock, Plane, TrainFront, Car, Home, PlaneLanding, CalendarCheck, Users, FileText, Laptop, ArrowRight } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import PageHero from '@/components/page/PageHero';
 import SectionHeader from '@/components/page/SectionHeader';
 import EnquiryForm from '@/components/forms/EnquiryForm';
-import MapEmbed, { DIRECTIONS_URL } from '@/components/contact/MapEmbed';
-import MapQrCard from '@/components/contact/MapQrCard';
+import FindUsCard, { DIRECTIONS_URL } from '@/components/contact/FindUsCard';
 import { CONTACT, FOUNDER, TRAVEL, WA_MESSAGES } from '@/data/site';
 import { waLink } from '@/lib/whatsapp';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'Contact Us | Free Counselling Call',
-  description: `Call ${CONTACT.phone1}, WhatsApp or visit Future Wings Aviation Academy at Chakkitola Road, Dehradun. Book a free counselling call for students and parents.`,
+  description: `Call ${CONTACT.phone1}, WhatsApp or visit Future Wings Aviation Academy at GMS Road, Dehradun. Book a free counselling call for students and parents.`,
   alternates: { canonical: abs('/contact') },
   openGraph: { url: abs('/contact'), title: 'Contact Future Wings Aviation Academy' },
 };
 
-const TRAVEL_ICONS = [Plane, TrainFront, Car, Home];
+const TRAVEL_ICONS = [Plane, TrainFront, Car, Home, PlaneLanding, CalendarCheck, Users, FileText];
 
 const CARDS = [
   {
@@ -130,9 +129,9 @@ export default function ContactPage() {
       {/* Visiting */}
       <section className="py-16 md:py-24">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14 items-start">
             <div>
-              <SectionHeader kicker="FINDING US" title="Visiting from outside Dehradun?" />
+              <SectionHeader kicker="FINDING US" title="Planning your visit" />
               <ul className="space-y-4">
                 {TRAVEL.map((t, i) => {
                   const Icon = TRAVEL_ICONS[i] ?? MapPin;
@@ -149,11 +148,7 @@ export default function ContactPage() {
                 })}
               </ul>
             </div>
-            <figure className="flex flex-col">
-              <MapEmbed />
-              <figcaption className="mt-3 type-small text-ink-muted">Near Solitaire Heights Apartment, Chakkitola Road.</figcaption>
-              <MapQrCard className="mt-5" />
-            </figure>
+            <FindUsCard />
           </div>
 
           <div className="mt-14 flex flex-col items-start gap-5 rounded-[var(--radius-xl)] border border-sky-200 bg-sky-50 p-6 sm:flex-row sm:items-center sm:p-8">
