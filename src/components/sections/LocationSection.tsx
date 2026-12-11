@@ -70,6 +70,14 @@ export default function LocationSection() {
               </a>
 
               <MapQrCard className="mt-2" />
+
+              {/* Uttarakhand catchment */}
+              <div className="mt-8 rounded-[var(--radius-lg)] border border-line bg-cloud p-5">
+                <p className="type-small font-semibold text-navy-700 mb-2">Students from across Uttarakhand</p>
+                <p className="type-small text-ink-muted text-pretty">
+                  Many of our students travel from other cities in Uttarakhand. Haridwar is about 1–1.5 hours away by road, Rishikesh around 45 minutes, and Roorkee roughly 2 hours. Students from Haldwani and other Kumaon towns typically take a 5–6 hour bus or drive, and often choose our PG accommodation in Dehradun for the duration of their course. We schedule batches to suit outstation students, and our counsellors can help you plan travel and stay before you arrive.
+                </p>
+              </div>
             </div>
           </Reveal>
 

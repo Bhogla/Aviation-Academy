@@ -13,7 +13,7 @@ import { abs } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Aviation Courses in Dehradun | Compare and Choose',
   description:
-    'Compare CPL, CPSS, Cabin Crew, Ground Staff, ADAPT and Cadet pilot courses at Future Wings, Dehradun. Duration, eligibility and fees side by side.',
+    'Compare Commercial Pilot Licence (CPL), Computerised Pilot Selection System (CPSS), Cabin Crew, Ground Staff, ADAPT and Cadet pilot courses at Future Wings, Dehradun. Duration, eligibility and fees side by side.',
   alternates: { canonical: abs('/courses') },
 };
 
@@ -40,7 +40,7 @@ const COMPARE: Record<CourseId, { bestFor: string; duration: string; age: string
     bestFor: 'An international airline career',
     duration: '24-month cadet training',
     age: 'Cadet 18–29 · Direct entry under 50',
-    education: '10+2 (cadet) · CPL/ATPL (direct entry)',
+    education: '10+2 (cadet) · CPL / ATPL (direct entry)',
     mode: 'Selection-based',
     fee: 'On counselling call',
   },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CoursePageTemplate from '@/components/course/CoursePageTemplate';
 import { FounderPanel, PhotoFrame, BoardingPass } from '@/components/course/HeroVisuals';
-import { CplHours, A320Routes, A320Pay, CabinMentorship, AdaptDisclaimer, CadetProgrammes, CadetNios } from '@/components/course/CourseExtras';
+import { CplHours, A320Routes, A320Pay, CabinMentorship, AdaptDisclaimer, CadetProgrammes, CadetNios, GroundStaffSalary, CplSalaryProgression } from '@/components/course/CourseExtras';
 import { COURSE_PAGES } from '@/data/coursePages';
 import { getCourse, type CourseId } from '@/data/courses';
 import { abs } from '@/lib/schema';
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: data.meta.title,
     description: data.meta.description,
     alternates: { canonical: abs(data.path) },
-    robots: published ? undefined : { index: false, follow: false },
+    robots: published ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 
@@ -49,6 +49,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         batchKey="cpl"
         heroAside={<FounderPanel />}
         afterCurriculum={<CplHours />}
+        outcomesContent={<CplSalaryProgression />}
       />
     );
   }
@@ -153,6 +154,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           footer="Airport operations track"
         />
       }
+      outcomesContent={<GroundStaffSalary />}
     />
   );
 }

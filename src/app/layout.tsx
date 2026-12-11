@@ -3,7 +3,7 @@ import localFont from 'next/font/local';
 import './globals.css';
 import ClientShell from '@/components/ClientShell';
 import JsonLd from '@/components/page/JsonLd';
-import { ORGANIZATION_SCHEMA } from '@/lib/schema';
+import { ORGANIZATION_SCHEMA, SITE_URL } from '@/lib/schema';
 
 const sora = localFont({
   src: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   description:
     'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
-  metadataBase: new URL('https://www.futurewingsavn.com'),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -57,7 +57,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }],
   },
-  robots: { index: true, follow: true },
 };
 
 interface RootLayoutProps {

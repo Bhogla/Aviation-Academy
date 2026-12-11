@@ -20,7 +20,7 @@ export const ORG = {
   legalName: 'Future Wings Aviation Pvt. Limited',
   tagline: '…where dreams take flight',
   type: 'Pilot preparation, mentorship and aviation career training institute (not a flying school)',
-  url: 'https://www.futurewingsavn.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.futurewingsavn.com',
 } as const;
 
 // ── Contact ──────────────────────────────────────────────────────────────────

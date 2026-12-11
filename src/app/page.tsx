@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/schema';
 
 import FlightHero from '@/components/hero/FlightHero';
 import GoalSelector from '@/components/sections/GoalSelector';
@@ -10,24 +11,26 @@ import RoadmapSection from '@/components/sections/RoadmapSection';
 import WhyUsSection from '@/components/sections/WhyUsSection';
 import StudyModesSection from '@/components/sections/StudyModesSection';
 import WhyDehradunSection from '@/components/sections/WhyDehradunSection';
-import GallerySection from '@/components/sections/GallerySection';
-import TestimonialsSection from '@/components/sections/TestimonialsSection';
-import QuizTeaserSection from '@/components/sections/QuizTeaserSection';
 import FaqSection from '@/components/sections/FaqSection';
-import FinalCtaSection from '@/components/sections/FinalCtaSection';
-import InstagramReelsSection from '@/components/sections/InstagramReelsSection';
 import LocationSection from '@/components/sections/LocationSection';
+import {
+  LazyGallerySection,
+  LazyTestimonialsSection,
+  LazyQuizTeaserSection,
+  LazyFinalCtaSection,
+  LazyInstagramReelsSection,
+} from '@/components/sections/LazyBelowFold';
 
 export const metadata: Metadata = {
   title: 'Future Wings Aviation Academy, Dehradun · Pilot Training',
   description:
-    'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
-  alternates: { canonical: 'https://www.futurewingsavn.com' },
+    'Commercial Pilot Licence (CPL) ground school, Computerised Pilot Selection System (CPSS) coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
+  alternates: { canonical: SITE_URL },
   openGraph: {
     title: 'Future Wings Aviation Academy, Dehradun · Pilot Training',
     description:
-      'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
-    url: 'https://www.futurewingsavn.com',
+      'Commercial Pilot Licence (CPL) ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
+    url: SITE_URL,
     siteName: 'Future Wings Aviation Academy',
     locale: 'en_IN',
     type: 'website',
@@ -55,7 +58,7 @@ export default function HomePage() {
       <FounderSection />
 
       {/* 3B. Instagram reels */}
-      <InstagramReelsSection />
+      <LazyInstagramReelsSection />
 
       {/* 4. Courses */}
       <CoursesSection />
@@ -73,19 +76,19 @@ export default function HomePage() {
       <WhyDehradunSection />
 
       {/* 9. Gallery */}
-      <GallerySection />
+      <LazyGallerySection />
 
       {/* 10. Testimonials */}
-      <TestimonialsSection />
+      <LazyTestimonialsSection />
 
       {/* 11. Scholarship quiz teaser */}
-      <QuizTeaserSection />
+      <LazyQuizTeaserSection />
 
       {/* 12. FAQs */}
       <FaqSection />
 
       {/* 13. Final CTA + form */}
-      <FinalCtaSection />
+      <LazyFinalCtaSection />
 
       {/* 14. Location */}
       <LocationSection />

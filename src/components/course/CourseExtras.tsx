@@ -1,4 +1,4 @@
-import { PlaneTakeoff, Route, Gauge, Moon, Brain, Joystick, GraduationCap, BadgeCheck } from 'lucide-react';
+import { PlaneTakeoff, Route, Gauge, Moon, Brain, Joystick, GraduationCap, BadgeCheck, IndianRupee } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Callout from '@/components/page/Callout';
@@ -60,7 +60,7 @@ export function A320Routes() {
         <p className="type-kicker mt-5 text-sky-300">FOR LICENSED PILOTS</p>
         <h3 className="type-h3 mt-1 text-white">Direct Entry A320 First Officer</h3>
         <p className="type-body mt-3 text-navy-200 text-pretty">
-          For CPL and ATPL holders who already meet Airbus flight-hour and type requirements. Join straight into a First
+          For Commercial Pilot Licence (CPL) and Airline Transport Pilot Licence (ATPL) holders who already meet Airbus flight-hour and type requirements. Join straight into a First
           Officer role with a tax-free package.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -278,6 +278,108 @@ export function CadetProgrammes() {
         Programme details, eligibility and fees change between intakes. Last reviewed December 2026 — always
         confirm current criteria with the airline before applying.
       </p>
+    </div>
+  );
+}
+
+/** Ground staff: career outcomes and salary expectations. */
+export function GroundStaffSalary() {
+  const roles = [
+    { role: 'Customer service agent (check-in / boarding)', entry: '₹15,000–₹22,000', experienced: '₹28,000–₹40,000', employer: 'Airline or GHA' },
+    { role: 'Ramp / baggage handling agent', entry: '₹14,000–₹20,000', experienced: '₹25,000–₹35,000', employer: 'Ground-handling company' },
+    { role: 'Cargo operations assistant', entry: '₹16,000–₹22,000', experienced: '₹30,000–₹45,000', employer: 'Airline cargo or freight handler' },
+    { role: 'Passenger service / special assistance', entry: '₹15,000–₹22,000', experienced: '₹28,000–₹38,000', employer: 'Airline or airport operator' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)] md:p-8">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100">
+            <IndianRupee size={20} className="text-sky-700" aria-hidden />
+          </span>
+          <div>
+            <p className="type-kicker text-sky-700">SALARY &amp; CAREER GROWTH</p>
+            <h3 className="type-h4 text-navy-700">What airport ground staff earn in India</h3>
+          </div>
+        </div>
+        <p className="type-body text-ink-muted mb-6 max-w-[62ch] text-pretty">
+          Pay varies by role, employer and city. Staff hired directly by an airline typically earn more than those employed through a ground-handling agency (GHA) such as Celebi, Bird Group or AISATS, though GHA roles are often the fastest way in.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left">
+            <caption className="sr-only">Indicative monthly salary for airport ground staff roles in India</caption>
+            <thead>
+              <tr className="bg-navy-700 text-white">
+                <th scope="col" className="px-4 py-3 type-kicker font-medium">Role</th>
+                <th scope="col" className="px-4 py-3 type-kicker font-medium">Entry level</th>
+                <th scope="col" className="px-4 py-3 type-kicker font-medium">After 4–5 years</th>
+                <th scope="col" className="px-4 py-3 type-kicker font-medium hidden sm:table-cell">Typical employer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {roles.map((r, i) => (
+                <tr key={r.role} className={i % 2 ? 'bg-cloud' : 'bg-canvas'}>
+                  <td className="px-4 py-3 text-sm font-medium text-navy-700">{r.role}</td>
+                  <td className="px-4 py-3 text-sm text-ink font-mono">{r.entry}</td>
+                  <td className="px-4 py-3 text-sm text-ink font-mono">{r.experienced}</td>
+                  <td className="px-4 py-3 text-sm text-ink-muted hidden sm:table-cell">{r.employer}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-xs text-ink-muted">
+          Figures are indicative monthly gross salary ranges based on publicly listed job postings and industry reports (2024–2026). Actual pay depends on the airline, city, shift allowances, and whether the role is contractual or permanent.
+        </p>
+      </div>
+      <div className="rounded-[var(--radius-xl)] border border-line bg-cloud p-6 md:p-8">
+        <p className="type-kicker text-sky-700 mb-3">PROGRESSION PATH</p>
+        <p className="type-body text-ink-muted text-pretty max-w-[62ch]">
+          Most ground staff start in a GHA role at a domestic airport. With 2–3 years of experience and strong performance, moving to a direct airline position or a supervisory role is common. Senior team leads and duty managers at busy airports can earn ₹50,000–₹70,000 per month. Some staff later move into airline operations, training or airport management.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Commercial pilot: salary progression from first officer to captain. */
+export function CplSalaryProgression() {
+  const tiers = [
+    { stage: 'First Officer (junior)', pay: '₹1–₹1.5 lakh/month', note: 'Newly type-rated, building hours at a regional or low-cost carrier' },
+    { stage: 'First Officer (experienced)', pay: '₹2–₹3.5 lakh/month', note: 'After 2–4 years, with 2,000–4,000 hours total time' },
+    { stage: 'Senior First Officer', pay: '₹3.5–₹5 lakh/month', note: 'Command upgrade eligible at most carriers' },
+    { stage: 'Captain', pay: '₹5–₹8+ lakh/month', note: 'Varies significantly by airline tier and route network' },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)] md:p-8">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky-100">
+            <IndianRupee size={20} className="text-sky-700" aria-hidden />
+          </span>
+          <div>
+            <p className="type-kicker text-sky-700">SALARY &amp; CAREER GROWTH</p>
+            <h3 className="type-h4 text-navy-700">What commercial pilots earn in India</h3>
+          </div>
+        </div>
+        <p className="type-body text-ink-muted mb-6 max-w-[62ch] text-pretty">
+          Pilot pay in India depends on the airline, aircraft type, seniority and flying hours logged each month. Low-cost carriers and full-service airlines have different pay structures, but the trajectory is the same: your salary rises steadily as you gain hours and move toward a captain&apos;s seat.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {tiers.map((t) => (
+            <div key={t.stage} className="rounded-[var(--radius-lg)] border border-line bg-cloud p-5">
+              <p className="font-mono text-lg font-semibold text-sky-700">{t.pay}</p>
+              <p className="mt-1 font-semibold text-navy-700">{t.stage}</p>
+              <p className="mt-2 text-sm text-ink-muted">{t.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-xs text-ink-muted">
+          Ranges are indicative and based on publicly reported pilot compensation data, airline recruitment notices and industry sources (2024–2026). Actual take-home pay varies with flying hours, allowances, employer and contract type. Full-service carriers like Air India and Vistara (now merged) typically pay at the higher end; regional carriers start lower but offer faster command upgrades.
+        </p>
+      </div>
     </div>
   );
 }

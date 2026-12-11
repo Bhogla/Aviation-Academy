@@ -82,13 +82,13 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     path: '/courses/commercial-pilot',
     crumb: 'Commercial Pilot (CPL)',
     meta: {
-      title: 'CPL Ground Classes in Dehradun · DGCA Prep',
+      title: 'Commercial Pilot Licence (CPL) Ground Classes in Dehradun · DGCA Prep',
       description:
-        '3-month DGCA ground school (online or offline), then 200 hours of flying at partner schools. Eligibility, subjects, fees and next batch.',
+        '3-month Directorate General of Civil Aviation (DGCA) ground school (online or offline), then 200 hours of flying at partner schools. Eligibility, subjects, fees and next batch.',
     },
     hero: {
       kicker: 'FLAGSHIP PROGRAMME',
-      title: 'CPL ground classes in Dehradun',
+      title: 'Commercial Pilot Licence (CPL) ground classes in Dehradun',
       intro:
         'Three months of DGCA ground school, online or in Dehradun. Then 200 hours of flying at a partner school in India or abroad. One mentor from start to licence.',
       primaryLabel: 'Book Free Counselling',
@@ -100,7 +100,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
       { icon: GraduationCap, label: 'Eligibility', value: '10+2 with PCM' },
     ],
     overview: {
-      title: 'Two phases. One goal: your Commercial Pilot Licence.',
+      title: 'Two phases. One goal: your commercial pilot licence.',
       paragraphs: [
         'Every commercial pilot in India goes through the same two phases. First, you clear the DGCA theory exams. Then you complete at least 200 hours of flying and pass your skill tests.',
         'At Future Wings, phase one happens with us: an exam-focused ground school built on strong concepts, so you clear your papers on the first attempt. For phase two, we help you choose and join a reputed partner flying school in India or abroad, and we stay in touch until your licence is in your hand.',
@@ -175,7 +175,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
         },
         {
           icon: Radio,
-          title: 'RTR(A): Radio Telephony',
+          title: 'RTR(A): Radio Telephony Restricted (Aeronautical)',
           items: [
             'Radio procedures for controlled and uncontrolled airspace',
             'ICAO phraseology and correct RT terms',
@@ -225,9 +225,9 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
       ],
     },
     outcomes: {
-      kicker: 'CAREERS',
-      title: 'Where a CPL can take you',
-      intro: "India's airlines keep growing their fleets, and every new aircraft needs pilots. A CPL is your entry ticket.",
+      kicker: 'CAREERS & SALARY',
+      title: 'Where a CPL takes you — and what pilots earn',
+      intro: "India's airlines keep growing their fleets, and every new aircraft needs pilots. A Commercial Pilot Licence is your entry ticket.",
       tiles: [
         { icon: Building2, title: 'Indian airlines', text: 'Domestic carriers recruit CPL holders as cadets and junior First Officers after type rating.' },
         { icon: Globe2, title: 'International airlines', text: 'Carriers abroad recruit trained Indian pilots.' },
@@ -343,13 +343,13 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     path: '/cpss',
     crumb: 'CPSS Coaching',
     meta: {
-      title: 'CPSS Coaching in Dehradun · One Attempt, Get It Right',
+      title: 'Computerised Pilot Selection System (CPSS) Coaching in Dehradun · One Attempt, Get It Right',
       description:
-        'You get one CPSS attempt in your life. Machine-style practice, cognitive drills and SSB guidance from Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
+        'You get one Computerised Pilot Selection System (CPSS) attempt in your life. Machine-style practice, cognitive drills and SSB guidance from Capt/Wg. Cdr (Retd.) Rohit Kadyan.',
     },
     hero: {
       kicker: 'AIR FORCE · ARMY · NAVY · COAST GUARD',
-      title: 'CPSS coaching in Dehradun. One attempt. Get it right.',
+      title: 'Computerised Pilot Selection System (CPSS) coaching in Dehradun. One attempt. Get it right.',
       intro:
         "The Computerised Pilot Selection System decides who flies for India’s armed forces, and you only get one try. Prepare with Capt/Wg. Cdr (Retd.) Rohit Kadyan and machine-style practice.",
       primaryLabel: 'Join the Next CPSS Batch',
@@ -363,7 +363,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     overview: {
       title: 'One test. One chance. A whole career.',
       paragraphs: [
-        'CPSS is taken during your SSB for the flying branch of the Air Force, Army, Navy and Coast Guard. It was developed by DRDO to replace the older Pilot Aptitude Battery Test (PABT), and it measures how your brain and hands work together under pressure.',
+        'The Computerised Pilot Selection System (CPSS) is taken during your SSB for the flying branch of the Air Force, Army, Navy and Coast Guard. It was developed by DRDO to replace the older Pilot Aptitude Battery Test (PABT), and it measures how your brain and hands work together under pressure.',
       ],
     },
     eligibility: {
@@ -552,8 +552,8 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     },
     fees: { title: 'Course fee', onCall: true },
     outcomes: {
-      kicker: 'CAREERS',
-      title: 'Roles you can apply for',
+      kicker: 'CAREERS & SALARY',
+      title: 'Roles, salary and career growth',
       tiles: [
         { icon: Ticket, title: 'Customer service agent', text: 'Check-in and boarding' },
         { icon: Luggage, title: 'Ground handling & ramp', text: 'Baggage and ramp operations staff' },

@@ -620,8 +620,8 @@ function ResultScreen({
   const R = 54;
   const C = 2 * Math.PI * R;
   const share = result.percent
-    ? `I scored ${result.score}/${TOTAL} on the Future Wings aviation quiz and earned a ${result.percent}% scholarship! Try it: https://www.futurewingsavn.com/scholarship-quiz`
-    : `I took the Future Wings aviation quiz and scored ${result.score}/${TOTAL}. Try it: https://www.futurewingsavn.com/scholarship-quiz`;
+    ? `I scored ${result.score}/${TOTAL} on the Future Wings aviation quiz and earned a ${result.percent}% scholarship! Try it: ${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.futurewingsavn.com'}/scholarship-quiz`
+    : `I took the Future Wings aviation quiz and scored ${result.score}/${TOTAL}. Try it: ${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.futurewingsavn.com'}/scholarship-quiz`;
 
   return (
     <>

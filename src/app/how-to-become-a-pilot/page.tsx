@@ -18,9 +18,9 @@ const UPDATED = 'November 2026';
 const HOURS_CHECKED = 'November 2026'; // ⚠️ re-verify against current DGCA rules before launch
 
 export const metadata: Metadata = {
-  title: 'How to Become a Pilot After 12th in India (2026 Guide)',
+  title: 'How to Become a Commercial Pilot in India After 12th (2026 Guide)',
   description:
-    'Eligibility, Class 1 and Class 2 medicals, DGCA exams, 200 flying hours and your CPL: a clear 10-step guide to becoming a pilot after 12th in India.',
+    'Eligibility, Class 1 and Class 2 medicals, Directorate General of Civil Aviation (DGCA) exams, 200 flying hours and your Commercial Pilot Licence (CPL): a clear 10-step guide to becoming a commercial pilot in India after 12th.',
   alternates: { canonical: abs('/how-to-become-a-pilot') },
   openGraph: { type: 'article', images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }] },
 };
@@ -50,8 +50,8 @@ const HOURS = [
 const HOWTO_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to become a pilot after 12th in India',
-  description: 'The 10 steps from Class 12 to a Commercial Pilot Licence and an airline career in India.',
+  name: 'How to become a commercial pilot in India after 12th',
+  description: 'The 10 steps from Class 12 to a Commercial Pilot Licence (CPL) and an airline career in India.',
   totalTime: 'P2Y',
   publisher: { '@id': `${SITE_URL}/#organization` },
   step: STEPS.map((s, i) => ({
@@ -90,8 +90,8 @@ export default function HowToBecomePilotPage() {
       <PageHero
         crumbs={[{ name: 'How to Become a Pilot', href: '/how-to-become-a-pilot' }]}
         kicker={`YOUR COMPLETE GUIDE · UPDATED ${UPDATED.toUpperCase()}`}
-        title="How to become a pilot after 12th in India"
-        intro="If you've always looked up at the sky and pictured yourself in the cockpit, you're not alone, and the dream is achievable. This guide walks you through every step, from eligibility and medicals to flying training and your first airline job."
+        title="How to become a commercial pilot in India after 12th"
+        intro="To become a commercial pilot in India you need to be at least 17 years old, have passed Class 12 with Physics and Mathematics, hold a valid DGCA medical certificate, and be proficient in English. This guide walks you through every step in detail, from eligibility and medicals to flying training and your first airline job."
         footnote={
           <div className="flex flex-wrap gap-x-6 gap-y-2 type-small text-ink-muted">
             <span className="inline-flex items-center gap-2">
@@ -173,7 +173,7 @@ export default function HowToBecomePilotPage() {
               <section>
                 <StepHeading n={3} id="computer-number">Get your DGCA computer number</StepHeading>
                 <p>
-                  The DGCA computer number is your identity for every DGCA exam and licence application. You apply for
+                  The Directorate General of Civil Aviation (DGCA) computer number is your identity for every DGCA exam and licence application. You apply for
                   it online with your educational and identity documents. We help every student with this paperwork.
                 </p>
               </section>

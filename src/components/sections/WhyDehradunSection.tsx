@@ -7,6 +7,7 @@ const POINTS = [
   'Calm and disciplined. Fewer distractions, more study hours.',
   'Well connected. Jolly Grant Airport, trains and highways link Dehradun to every major city.',
   'Affordable living. Lower costs than metro cities, with PG support from us.',
+  'Central to Uttarakhand. Students join us from Haridwar (1–1.5 hrs), Rishikesh (45 min), Roorkee (2 hrs) and Haldwani (5–6 hrs). Weekend and evening batches work for those who travel from home.',
 ];
 
 const ROUTES = [
