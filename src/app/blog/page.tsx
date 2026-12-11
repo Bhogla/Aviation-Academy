@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   description:
     'Plain-language guides on pilot training in India: DGCA ground school, Class 1 and Class 2 medicals, CPSS preparation and more.',
   alternates: { canonical: abs('/blog') },
-  openGraph: { url: abs('/blog'), title: 'Future Wings blog' },
 };
 
 export default function BlogIndexPage() {

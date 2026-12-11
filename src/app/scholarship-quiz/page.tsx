@@ -7,7 +7,6 @@ export const metadata: Metadata = {
   description:
     'Take the free 20-question aviation quiz in 10 minutes. Score well and win a scholarship of up to 20% on your Future Wings programme.',
   alternates: { canonical: abs('/scholarship-quiz') },
-  openGraph: { url: abs('/scholarship-quiz'), title: 'Test your aviation knowledge. Win a scholarship.' },
 };
 
 export default function ScholarshipQuizPage() {

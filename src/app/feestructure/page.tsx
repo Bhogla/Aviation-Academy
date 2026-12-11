@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   title: 'CPL Fee Structure | Commercial Pilot Training Fees',
   description: `Full CPL fee structure at Future Wings Aviation Academy: ${CPL_FEE_TOTAL} paid in 8 milestones that follow your training. Ground school from ${GROUND_SCHOOL_FEES.base}.`,
   alternates: { canonical: abs('/feestructure') },
-  openGraph: { url: abs('/feestructure'), title: 'CPL fee structure' },
 };
 
 const NOTES = [

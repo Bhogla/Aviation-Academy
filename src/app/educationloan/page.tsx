@@ -15,9 +15,8 @@ import { abs } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Education Loan for Pilot Training | Credila Assistance',
   description:
-    'Fund your pilot training with an education loan. Future Wings helps you apply through Credila (HDFC Credila) and other education lenders, with documents and fee letters.',
+    'Fund your pilot training with an education loan. Future Wings helps you apply through Credila and other lenders, with documents and fee letters.',
   alternates: { canonical: abs('/educationloan') },
-  openGraph: { url: abs('/educationloan'), title: 'Education loans for pilot training' },
 };
 
 const WHY = [

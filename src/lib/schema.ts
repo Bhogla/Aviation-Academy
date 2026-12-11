@@ -13,7 +13,7 @@ export const ORGANIZATION_SCHEMA = {
   legalName: ORG.legalName,
   url: SITE_URL,
   logo: abs('/images/logo/logo-640.webp'),
-  image: abs('/images/hero/hero-poster.webp'),
+  image: abs('/og-image.jpg'),
   telephone: CONTACT.phone1.replace(/\s/g, ''),
   email: CONTACT.email,
   address: {

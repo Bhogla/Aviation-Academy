@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: data.meta.title,
   description: data.meta.description,
   alternates: { canonical: abs(data.path) },
-  openGraph: { title: data.meta.title, description: data.meta.description, url: abs(data.path) },
 };
 
 export default function CpssPage() {

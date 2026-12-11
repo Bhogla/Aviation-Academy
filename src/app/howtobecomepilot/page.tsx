@@ -18,11 +18,11 @@ const UPDATED = 'November 2026';
 const HOURS_CHECKED = 'November 2026'; // ⚠️ re-verify against current DGCA rules before launch
 
 export const metadata: Metadata = {
-  title: 'How to Become a Pilot After 12th in India (Step-by-Step Guide)',
+  title: 'How to Become a Pilot After 12th in India (2026 Guide)',
   description:
     'Eligibility, Class 1 and Class 2 medicals, DGCA exams, 200 flying hours and your CPL: a clear 10-step guide to becoming a pilot after 12th in India.',
   alternates: { canonical: abs('/howtobecomepilot') },
-  openGraph: { url: abs('/howtobecomepilot'), type: 'article', title: 'How to become a pilot after 12th in India' },
+  openGraph: { type: 'article', images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }] },
 };
 
 const STEPS: (TocItem & { summary: string })[] = [

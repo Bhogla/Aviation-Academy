@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: post.title,
     description: post.description,
     alternates: { canonical: url },
-    openGraph: { type: 'article', url, title: post.title, description: post.description, publishedTime: post.datePublished },
+    openGraph: { type: 'article', publishedTime: post.datePublished, images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }] },
   };
 }
 
@@ -51,7 +51,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     keywords: post.keyword,
     author: { '@type': 'Organization', name: post.author, url: SITE_URL },
     publisher: { '@id': `${SITE_URL}/#organization` },
-    image: abs('/images/hero/hero-poster.webp'),
+    image: abs('/og-image.jpg'),
   };
 
   return (

@@ -421,7 +421,7 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
     path: '/courses/cabin-crew',
     crumb: 'Cabin Crew',
     meta: {
-      title: 'Cabin Crew Course in Dehradun',
+      title: 'Cabin Crew Course in Dehradun | Airline Interview Prep',
       description:
         '5–6 month cabin crew training: grooming, airline interview prep, service and safety. Age 18–27, 10+2 pass. 100% placement assistance.',
     },

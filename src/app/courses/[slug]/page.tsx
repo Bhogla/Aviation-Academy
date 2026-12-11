@@ -32,7 +32,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: data.meta.title,
     description: data.meta.description,
     alternates: { canonical: abs(data.path) },
-    openGraph: { title: data.meta.title, description: data.meta.description, url: abs(data.path) },
     robots: published ? undefined : { index: false, follow: false },
   };
 }

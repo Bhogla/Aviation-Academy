@@ -36,11 +36,26 @@ export const metadata: Metadata = {
   description:
     'CPL ground school, CPSS coaching, cabin crew and ground staff training in Dehradun. Led by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Online and offline batches.',
   metadataBase: new URL('https://www.futurewingsavn.com'),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
     siteName: 'Future Wings Aviation Academy',
     locale: 'en_IN',
     type: 'website',
-    images: [{ url: '/images/hero/hero-poster.webp', width: 1440, height: 1024, alt: 'Aircraft wing above the clouds' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }],
   },
   robots: { index: true, follow: true },
 };

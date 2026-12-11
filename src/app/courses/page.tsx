@@ -11,9 +11,9 @@ import { PUBLISHED_COURSES, type CourseId } from '@/data/courses';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Aviation Courses in Dehradun',
+  title: 'Aviation Courses in Dehradun | Compare and Choose',
   description:
-    'Career tracks in aviation: Commercial Pilot (CPL), CPSS, Cabin Crew and Airport Ground Staff. Compare duration, eligibility and fees.',
+    'Compare CPL, CPSS, Cabin Crew, Ground Staff, ADAPT and Cadet pilot courses at Future Wings, Dehradun. Duration, eligibility and fees side by side.',
   alternates: { canonical: abs('/courses') },
 };
 

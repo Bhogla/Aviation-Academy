@@ -31,9 +31,8 @@ import { abs } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'About Us | Aviation Training Institute in Dehradun',
   description:
-    'Future Wings Aviation Academy is a Dehradun-based preparation and mentorship institute for Commercial Pilot, Cabin Crew, Airport Ground Staff and CPSS aspirants. Honest counselling, disciplined training.',
+    'Future Wings Aviation Academy is a Dehradun-based pilot preparation and mentorship institute. CPL, Cabin Crew, Ground Staff and CPSS training with honest counselling.',
   alternates: { canonical: abs('/about') },
-  openGraph: { url: abs('/about'), title: 'About Future Wings Aviation Academy' },
 };
 
 const PROMISES = [

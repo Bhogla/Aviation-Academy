@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     siteName: 'Future Wings Aviation Academy',
     locale: 'en_IN',
     type: 'website',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }],
   },
 };
 

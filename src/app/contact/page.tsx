@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   title: 'Contact Us | Free Counselling Call',
   description: `Call ${CONTACT.phone1}, WhatsApp or visit Future Wings Aviation Academy at GMS Road, Dehradun. Book a free counselling call for students and parents.`,
   alternates: { canonical: abs('/contact') },
-  openGraph: { url: abs('/contact'), title: 'Contact Future Wings Aviation Academy' },
 };
 
 const TRAVEL_ICONS = [Plane, TrainFront, Car, Home, PlaneLanding, CalendarCheck, Users, FileText];
