@@ -124,7 +124,7 @@ export default function ContactPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={FOUNDER.image.avatar}
-                  alt=""
+                  alt={FOUNDER.displayName}
                   width={56}
                   height={56}
                   loading="lazy"

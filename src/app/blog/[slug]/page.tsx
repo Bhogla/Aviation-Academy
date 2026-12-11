@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-[var(--radius-lg)] border border-line bg-canvas p-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={FOUNDER.image.avatar} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full bg-sky-100 object-cover object-top" />
+                <img src={FOUNDER.image.avatar} alt={FOUNDER.displayName} width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full bg-sky-100 object-cover object-top" />
                 <p className="mt-3 type-small text-ink-muted text-pretty">
                   Reviewed by the Future Wings team, led by <strong className="text-navy-700">{FOUNDER.displayName}</strong>, ex-Indian Air Force.
                 </p>

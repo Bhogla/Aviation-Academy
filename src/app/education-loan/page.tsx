@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Education Loan for Pilot Training | Credila Assistance',
   description:
     'Fund your pilot training with an education loan. Future Wings helps you apply through Credila and other lenders, with documents and fee letters.',
-  alternates: { canonical: abs('/educationloan') },
+  alternates: { canonical: abs('/education-loan') },
 };
 
 const WHY = [
@@ -67,14 +67,14 @@ export default function EducationLoanPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Education Loan', href: '/educationloan' }]}
+        crumbs={[{ name: 'Education Loan', href: '/education-loan' }]}
         kicker="EDUCATION LOAN ASSISTANCE"
         title="Education loans for pilot training"
         intro="Money shouldn't be the reason you don't fly. We help you apply for an education loan through Credila, an HDFC Credila partner, and other leading education finance companies."
         actions={
           <>
             <EnquiryButton>Talk to Admissions</EnquiryButton>
-            <Button variant="outline" size="lg" href="/feestructure">
+            <Button variant="outline" size="lg" href="/fee-structure">
               See the Fee Structure
             </Button>
           </>

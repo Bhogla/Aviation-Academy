@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: 'How to Become a Pilot After 12th in India (2026 Guide)',
   description:
     'Eligibility, Class 1 and Class 2 medicals, DGCA exams, 200 flying hours and your CPL: a clear 10-step guide to becoming a pilot after 12th in India.',
-  alternates: { canonical: abs('/howtobecomepilot') },
+  alternates: { canonical: abs('/how-to-become-a-pilot') },
   openGraph: { type: 'article', images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Future Wings Aviation Academy, Dehradun' }] },
 };
 
@@ -59,7 +59,7 @@ const HOWTO_SCHEMA = {
     position: i + 1,
     name: s.label,
     text: s.summary,
-    url: abs(`/howtobecomepilot#${s.id}`),
+    url: abs(`/how-to-become-a-pilot#${s.id}`),
   })),
 };
 
@@ -88,7 +88,7 @@ export default function HowToBecomePilotPage() {
     <>
       <JsonLd data={HOWTO_SCHEMA} />
       <PageHero
-        crumbs={[{ name: 'How to Become a Pilot', href: '/howtobecomepilot' }]}
+        crumbs={[{ name: 'How to Become a Pilot', href: '/how-to-become-a-pilot' }]}
         kicker={`YOUR COMPLETE GUIDE · UPDATED ${UPDATED.toUpperCase()}`}
         title="How to become a pilot after 12th in India"
         intro="If you've always looked up at the sky and pictured yourself in the cockpit, you're not alone, and the dream is achievable. This guide walks you through every step, from eligibility and medicals to flying training and your first airline job."
@@ -301,8 +301,8 @@ export default function HowToBecomePilotPage() {
                 <h2>Bonus: tips for the journey</h2>
                 <div className="not-prose grid gap-4 sm:grid-cols-2">
                   {[
-                    { t: 'Plan your finances early.', d: 'Pilot training is one of the costliest professional courses in India. Know the full cost before you start.', link: { href: '/feestructure', label: 'See the CPL fee structure' } },
-                    { t: 'Explore education loans.', d: 'Several lenders fund pilot training.', link: { href: '/educationloan', label: 'How education loans work' } },
+                    { t: 'Plan your finances early.', d: 'Pilot training is one of the costliest professional courses in India. Know the full cost before you start.', link: { href: '/fee-structure', label: 'See the CPL fee structure' } },
+                    { t: 'Explore education loans.', d: 'Several lenders fund pilot training.', link: { href: '/education-loan', label: 'How education loans work' } },
                     { t: 'Learn deeply.', d: 'Shortcuts get you through an exam, not through a real flight.' },
                     { t: 'Look after your health.', d: 'Pilots take medicals throughout their careers.' },
                     { t: 'Stay current.', d: 'Rules, aircraft and airlines change. Keep reading.' },

@@ -76,7 +76,7 @@ export default function FinalCtaSection({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={FOUNDER.image.avatar}
-                  alt=""
+                  alt={FOUNDER.displayName}
                   width={44}
                   height={44}
                   loading="lazy"

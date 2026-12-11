@@ -208,7 +208,7 @@ function ScrollHero() {
               ))}
               {/* reserve height on desktop for the tallest chapter */}
               <div aria-hidden className="invisible hidden md:block md:max-w-xl">
-                <ChapterContent chapter={FLIGHT_CHAPTERS[0]} index={0} />
+                <ChapterContent chapter={FLIGHT_CHAPTERS[0]} index={0} headingAs="div" />
               </div>
             </div>
           </div>
@@ -301,12 +301,12 @@ function ChapterBlock({ chapter, index, progress }: { chapter: FlightChapter; in
   );
 }
 
-function ChapterContent({ chapter, index }: { chapter: FlightChapter; index: number }) {
+function ChapterContent({ chapter, index, headingAs }: { chapter: FlightChapter; index: number; headingAs?: 'div' }) {
   const { open } = useEnquiry();
   const course = chapter.courseId ? getCourse(chapter.courseId) : null;
   const first = index === 0;
   const last = index === LAST;
-  const Heading = first ? 'h1' : 'h2';
+  const Heading = headingAs ?? (first ? 'h1' : 'h2');
   const centered = chapter.align === 'center';
 
   return (
@@ -381,7 +381,7 @@ function ChapterContent({ chapter, index }: { chapter: FlightChapter; index: num
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={FOUNDER.image.avatar}
-              alt=""
+              alt={FOUNDER.displayName}
               width={36}
               height={36}
               className="h-9 w-9 shrink-0 rounded-full bg-sky-100 object-cover object-top ring-2 ring-white/40"
@@ -447,7 +447,7 @@ function StaticHero() {
               className="group overflow-hidden rounded-[var(--radius-xl)] border border-white/10 bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={HERO_FRAMES.url(CHAPTER_STILLS[c.id])} alt="" className="aspect-video w-full object-cover" loading="lazy" />
+              <img src={HERO_FRAMES.url(CHAPTER_STILLS[c.id])} alt={c.title} className="aspect-video w-full object-cover" loading="lazy" />
               <div className="p-5">
                 <p className="type-kicker text-sky-300">{c.kicker}</p>
                 <h2 className="mt-1 font-display text-xl font-semibold text-white">{c.title}</h2>

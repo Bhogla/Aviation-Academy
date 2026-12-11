@@ -34,7 +34,7 @@ export default function TermsPage() {
         </li>
         <li>Salary and pathway figures for international programmes are published recruitment information and may change.</li>
         <li>
-          Fees must be paid only into the official account on our <Link href="/bankdetails">Bank Details</Link> page,
+          Fees must be paid only into the official account on our <Link href="/bank-details">Bank Details</Link> page,
           after confirming by phone.
         </li>
         <li>All content, logos and photos on this website belong to {ORG.legalName} unless stated otherwise.</li>

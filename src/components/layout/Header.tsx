@@ -16,9 +16,9 @@ interface HeaderProps {
 }
 
 const FEE_LINKS = [
-  { label: 'Fee Structure', href: '/feestructure' },
-  { label: 'Education Loan', href: '/educationloan' },
-  { label: 'Bank Details', href: '/bankdetails' },
+  { label: 'Fee Structure', href: '/fee-structure' },
+  { label: 'Education Loan', href: '/education-loan' },
+  { label: 'Bank Details', href: '/bank-details' },
 ];
 
 /** Icon + accent colour per course, for the nav dropdown. */
@@ -216,11 +216,11 @@ export default function Header({ onEnquiryOpen }: HeaderProps) {
             </NavDropdown>
 
             <Link
-              href="/howtobecomepilot"
+              href="/how-to-become-a-pilot"
               className={cn(
                 'text-sm font-medium transition-colors duration-200 px-1',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 focus-visible:rounded-sm',
-                pathname === '/howtobecomepilot'
+                pathname === '/how-to-become-a-pilot'
                   ? 'text-sky-700 underline underline-offset-4 decoration-2 decoration-sky-700'
                   : 'text-ink hover:text-sky-700'
               )}

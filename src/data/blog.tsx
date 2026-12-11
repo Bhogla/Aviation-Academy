@@ -204,7 +204,7 @@ export const BLOG_POSTS: BlogPost[] = [
       href: '/courses/commercial-pilot',
       label: 'See the CPL programme',
     },
-    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/how-to-become-a-pilot' },
     Body: GroundSchoolBody,
   },
   {
@@ -221,10 +221,10 @@ export const BLOG_POSTS: BlogPost[] = [
       'Do your Class 2 first, with a DGCA-empanelled doctor, before you pay for training. Complete your Class 1 at an approved centre before you start flying.',
     cta: {
       text: 'Not sure how to book your medical? We guide every student through both medicals.',
-      href: '/howtobecomepilot#medicals',
+      href: '/how-to-become-a-pilot#medicals',
       label: 'Read the full pilot guide',
     },
-    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/how-to-become-a-pilot' },
     Body: MedicalBody,
   },
   {
@@ -244,7 +244,7 @@ export const BLOG_POSTS: BlogPost[] = [
       href: '/cpss',
       label: 'See CPSS coaching',
     },
-    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/how-to-become-a-pilot' },
     Body: CpssBody,
   },
 ];

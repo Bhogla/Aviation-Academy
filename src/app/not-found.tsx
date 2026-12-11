@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 const QUICK_LINKS = [
   { label: 'All courses',        href: '/courses' },
-  { label: 'How to become a pilot', href: '/howtobecomepilot' },
-  { label: 'Fee structure',      href: '/feestructure' },
+  { label: 'How to become a pilot', href: '/how-to-become-a-pilot' },
+  { label: 'Fee structure',      href: '/fee-structure' },
   { label: 'Scholarship quiz',   href: '/scholarship-quiz' },
   { label: 'Articles',           href: '/blog' },
   { label: 'Contact us',         href: '/contact' },

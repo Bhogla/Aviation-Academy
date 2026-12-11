@@ -18,7 +18,7 @@ import { abs } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'CPL Fee Structure | Commercial Pilot Training Fees',
   description: `Full CPL fee structure at Future Wings Aviation Academy: ${CPL_FEE_TOTAL} paid in 8 milestones that follow your training. Ground school from ${GROUND_SCHOOL_FEES.base}.`,
-  alternates: { canonical: abs('/feestructure') },
+  alternates: { canonical: abs('/fee-structure') },
 };
 
 const NOTES = [
@@ -46,14 +46,14 @@ export default function FeeStructurePage() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Fee Structure', href: '/feestructure' }]}
+        crumbs={[{ name: 'Fee Structure', href: '/fee-structure' }]}
         kicker="COMMERCIAL PILOT TRAINING"
         title="CPL fee structure"
         intro="Transparent fees, paid in milestones that follow your training progress. You never pay for flying you haven't reached yet."
         actions={
           <>
             <EnquiryButton course="cpl">Get My Cost Breakdown</EnquiryButton>
-            <Button variant="outline" size="lg" href="/educationloan">
+            <Button variant="outline" size="lg" href="/education-loan">
               Education Loans
             </Button>
           </>
@@ -171,7 +171,7 @@ export default function FeeStructurePage() {
           </Callout>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Link
-              href="/bankdetails"
+              href="/bank-details"
               className="group flex items-center gap-4 rounded-[var(--radius-lg)] border border-line bg-canvas p-5 transition-all hover:border-sky-300 hover:shadow-[var(--shadow-md)]"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy-700">
@@ -184,7 +184,7 @@ export default function FeeStructurePage() {
               <ArrowRight size={18} className="text-sky-700 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link
-              href="/educationloan"
+              href="/education-loan"
               className="group flex items-center gap-4 rounded-[var(--radius-lg)] border border-line bg-canvas p-5 transition-all hover:border-sky-300 hover:shadow-[var(--shadow-md)]"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-100">

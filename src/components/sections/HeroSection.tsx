@@ -121,7 +121,7 @@ export default function HeroSection() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={FOUNDER.image.avatar}
-                    alt=""
+                    alt={FOUNDER.displayName}
                     width={36}
                     height={36}
                     className="h-9 w-9 shrink-0 rounded-full bg-sky-100 object-cover object-top ring-2 ring-white/40"

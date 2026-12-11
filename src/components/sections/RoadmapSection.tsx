@@ -129,7 +129,7 @@ export default function RoadmapSection() {
 
         <div className="mt-10 text-center">
           <Link
-            href="/howtobecomepilot"
+            href="/how-to-become-a-pilot"
             className="type-small text-sky-700 font-medium hover:text-sky-800 transition-colors"
           >
             Read the full guide: How to become a pilot after 12th →

@@ -11,7 +11,7 @@ import { abs } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Fee Payment Details',
   description: 'Official bank account for fee payments to Future Wings Aviation Academy. Always call to confirm before you transfer.',
-  alternates: { canonical: abs('/bankdetails') },
+  alternates: { canonical: abs('/bank-details') },
   robots: { index: false, follow: true },
 };
 
@@ -29,8 +29,8 @@ export default function BankDetailsPage() {
     <>
       <PageHero
         crumbs={[
-          { name: 'Fee Structure', href: '/feestructure' },
-          { name: 'Bank Details', href: '/bankdetails' },
+          { name: 'Fee Structure', href: '/fee-structure' },
+          { name: 'Bank Details', href: '/bank-details' },
         ]}
         kicker="FEE PAYMENT"
         title="Fee payment details"

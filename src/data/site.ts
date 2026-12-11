@@ -46,7 +46,7 @@ export const CONTACT = {
   /** Embeddable map centred on the exact pin */
   mapEmbedUrl: 'https://maps.google.com/maps?q=30.3041083,78.0071458&z=17&hl=en&output=embed',
   /** QR code that opens googleMapsUrl */
-  mapQr: '/images/directions-qr.png',
+  mapQr: '/images/directions-qr.webp',
   nearestAirport: 'Jolly Grant Airport, Dehradun (DED)',
 } as const;
 

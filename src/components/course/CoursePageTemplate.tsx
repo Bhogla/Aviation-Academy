@@ -263,10 +263,10 @@ export default function CoursePageTemplate({
                 </Callout>
               )}
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button variant="outline" size="md" href="/feestructure">
+                <Button variant="outline" size="md" href="/fee-structure">
                   Full fee structure
                 </Button>
-                <Button variant="ghost" size="md" href="/educationloan">
+                <Button variant="ghost" size="md" href="/education-loan">
                   Need finance? Explore education loans →
                 </Button>
               </div>

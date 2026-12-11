@@ -13,9 +13,9 @@ const currentYear = new Date().getFullYear();
 
 const QUICK_LINKS = [
   { label: 'About Us', href: '/about' },
-  { label: 'How to Become a Pilot', href: '/howtobecomepilot' },
-  { label: 'Fee Structure', href: '/feestructure' },
-  { label: 'Education Loan', href: '/educationloan' },
+  { label: 'How to Become a Pilot', href: '/how-to-become-a-pilot' },
+  { label: 'Fee Structure', href: '/fee-structure' },
+  { label: 'Education Loan', href: '/education-loan' },
   { label: 'Scholarship Quiz', href: '/scholarship-quiz' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
@@ -75,7 +75,7 @@ export default function Footer() {
 
           {/* Column 2: Courses */}
           <div className="lg:col-start-2 lg:row-start-1">
-            <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Courses</h3>
+            <p className="type-small font-semibold text-white uppercase tracking-wider mb-4">Courses</p>
             <ul className="space-y-2.5">
               {PUBLISHED_COURSES.map((course) => (
                 <li key={course.id}>
@@ -98,7 +98,7 @@ export default function Footer() {
 
           {/* Column 3: Quick links */}
           <div className="lg:col-start-3 lg:row-start-1 lg:row-span-2">
-            <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Quick Links</h3>
+            <p className="type-small font-semibold text-white uppercase tracking-wider mb-4">Quick Links</p>
             <ul className="space-y-2.5">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
@@ -115,7 +115,7 @@ export default function Footer() {
 
           {/* Column 4: Contact */}
           <div className="lg:col-start-4 lg:row-start-1 lg:row-span-2">
-            <h3 className="type-small font-semibold text-white uppercase tracking-wider mb-4">Visit or Call</h3>
+            <p className="type-small font-semibold text-white uppercase tracking-wider mb-4">Visit or Call</p>
             <ul className="space-y-3">
               <li className="flex items-start gap-2.5">
                 <MapPin size={15} className="text-sky-300 mt-0.5 shrink-0" aria-hidden />
