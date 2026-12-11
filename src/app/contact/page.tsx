@@ -23,7 +23,7 @@ const CARDS = [
   {
     icon: Phone,
     title: 'Call us',
-    lines: [CONTACT.phone1, CONTACT.phone2],
+    lines: [CONTACT.phone1, CONTACT.phone2, CONTACT.phone3],
     action: { label: 'Call Now', href: CONTACT.phone1Tel, external: false },
   },
   {
@@ -54,11 +54,24 @@ export default function ContactPage() {
         kicker="CONTACT US"
         title="Talk to us. The first call is free."
         intro="Students and parents are both welcome. Call, WhatsApp, visit, or leave your number and we'll call you."
-        footnote={
-          <p className="inline-flex items-center gap-2 rounded-full bg-canvas px-4 py-2 type-small text-navy-700 shadow-[var(--shadow-sm)]">
-            <Clock size={16} className="text-sky-700" aria-hidden />
-            Open {CONTACT.hours}
-          </p>
+        banner={
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p className="inline-flex items-center gap-2 rounded-full bg-canvas px-4 py-2 type-small text-navy-700 shadow-[var(--shadow-sm)]">
+              <Clock size={16} className="text-sky-700" aria-hidden />
+              Open {CONTACT.hours}
+            </p>
+            <a
+              href={CONTACT.phone1Tel}
+              aria-label={`Call Future Wings Aviation Academy on ${CONTACT.phone1}`}
+              className="inline-flex w-full items-center gap-3 rounded-[var(--radius-md)] bg-sky-700 px-6 py-3 text-white shadow-[var(--shadow-blue)] transition-all hover:bg-sky-800 hover:-translate-y-px active:bg-sky-900 active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 lg:w-auto lg:min-w-[380px]"
+            >
+              <Phone size={22} className="shrink-0" aria-hidden />
+              <span className="flex flex-col leading-tight">
+                <span className="text-sm font-medium text-sky-100">Call us now</span>
+                <span className="text-lg font-semibold">{CONTACT.phone1}</span>
+              </span>
+            </a>
+          </div>
         }
         overlap
       />
@@ -74,9 +87,14 @@ export default function ContactPage() {
                 </span>
                 <h2 className="mt-4 type-h4 text-navy-700">{title}</h2>
                 <div className="mt-1 flex-1 space-y-0.5">
-                  {lines.map((l) => (
-                    <p key={l} className="type-small break-words text-ink-muted">{l}</p>
-                  ))}
+                  {lines.map((l) => {
+                    const isPhone = l.startsWith('+');
+                    return isPhone ? (
+                      <a key={l} href={`tel:${l.replace(/\s/g, '')}`} className="block type-small break-words text-ink-muted hover:text-navy-700 transition-colors">{l}</a>
+                    ) : (
+                      <p key={l} className="type-small break-words text-ink-muted">{l}</p>
+                    );
+                  })}
                 </div>
                 <Button
                   href={action.href}

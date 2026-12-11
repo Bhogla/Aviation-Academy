@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CoursePageTemplate from '@/components/course/CoursePageTemplate';
 import { FounderPanel, PhotoFrame, BoardingPass } from '@/components/course/HeroVisuals';
-import { CplHours, A320Routes, A320Pay, CabinMentorship } from '@/components/course/CourseExtras';
+import { CplHours, A320Routes, A320Pay, CabinMentorship, AdaptDisclaimer, CadetProgrammes, CadetNios } from '@/components/course/CourseExtras';
 import { COURSE_PAGES } from '@/data/coursePages';
 import { getCourse, type CourseId } from '@/data/courses';
 import { abs } from '@/lib/schema';
@@ -12,6 +12,8 @@ const SLUG_TO_ID: Record<string, CourseId> = {
   'a320-cadet-pilot': 'a320',
   'cabin-crew': 'cabin-crew',
   'ground-staff': 'ground-staff',
+  'airline-pilot-selection-adapt': 'adapt',
+  'cadet-pilot-preparation': 'cadet',
 };
 
 export const dynamicParams = false;
@@ -91,6 +93,45 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           />
         }
         afterOverview={<CabinMentorship />}
+      />
+    );
+  }
+
+  if (id === 'adapt') {
+    return (
+      <CoursePageTemplate
+        data={data}
+        heroAside={
+          <PhotoFrame
+            src="/images/courses/adapt-hero.webp"
+            alt="ADAPT aptitude test preparation at Future Wings"
+            width={960}
+            height={640}
+            position="center"
+            chip={{ title: 'ADAPT, CASS & COMPASS', text: 'Structured practice for airline selection' }}
+          />
+        }
+        afterCurriculum={<AdaptDisclaimer />}
+      />
+    );
+  }
+
+  if (id === 'cadet') {
+    return (
+      <CoursePageTemplate
+        data={data}
+        heroAside={
+          <PhotoFrame
+            src="/images/courses/cadet-hero.webp"
+            alt="Cadet pilot programme preparation at Future Wings"
+            width={960}
+            height={640}
+            position="center"
+            chip={{ title: 'IndiGo · Air India · Akasa · SpiceJet', text: 'Eligibility audit for every live programme' }}
+          />
+        }
+        afterOverview={<CadetProgrammes />}
+        afterCurriculum={<CadetNios />}
       />
     );
   }

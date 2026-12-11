@@ -50,14 +50,18 @@ export default function CoursePageTemplate({
     .map((id) => TESTIMONIALS.find((t) => t.id === id))
     .filter((t): t is (typeof TESTIMONIALS)[number] => Boolean(t));
 
+  const hasSteps = data.steps.items.length > 0;
+  const hasOutcomes = data.outcomes.tiles.length > 0 || Boolean(outcomesContent);
+  const hasFaqs = data.faqs.length > 0;
+
   const nav: SubNavItem[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'eligibility', label: 'Eligibility' },
     { id: 'curriculum', label: data.id === 'a320' ? 'Preparation' : 'Curriculum' },
-    { id: 'how-it-works', label: data.id === 'a320' ? 'Selection' : 'How it works' },
+    ...(hasSteps ? [{ id: 'how-it-works', label: data.id === 'a320' ? 'Selection' : 'How it works' }] : []),
     { id: 'fees', label: 'Fees' },
-    { id: 'outcomes', label: data.id === 'cpss' ? 'The test' : data.id === 'a320' ? 'Pay' : 'Careers' },
-    { id: 'faqs', label: 'FAQs' },
+    ...(hasOutcomes ? [{ id: 'outcomes', label: data.id === 'cpss' ? 'The test' : data.id === 'a320' ? 'Pay' : 'Careers' }] : []),
+    ...(hasFaqs ? [{ id: 'faqs', label: 'FAQs' }] : []),
   ];
 
   const courseSchema = {
@@ -207,6 +211,7 @@ export default function CoursePageTemplate({
       </section>
 
       {/* How it works */}
+      {hasSteps && (
       <section id="how-it-works" className="bg-cloud py-16 md:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -224,6 +229,7 @@ export default function CoursePageTemplate({
           </div>
         </Container>
       </section>
+      )}
 
       {/* Fees */}
       <section id="fees" className="py-16 md:py-24">
@@ -270,6 +276,7 @@ export default function CoursePageTemplate({
       </section>
 
       {/* Outcomes */}
+      {hasOutcomes && (
       <section id="outcomes" className="bg-cloud py-16 md:py-24">
         <Container>
           <SectionHeader kicker={data.outcomes.kicker} title={data.outcomes.title} intro={data.outcomes.intro} />
@@ -277,10 +284,12 @@ export default function CoursePageTemplate({
           {data.outcomes.note && <p className="type-small mt-6 max-w-2xl text-ink-muted text-pretty">{data.outcomes.note}</p>}
         </Container>
       </section>
+      )}
 
       {testimonials.length > 0 && <CourseTestimonials items={testimonials} />}
 
       {/* FAQs */}
+      {hasFaqs && (
       <section id="faqs" className="py-16 md:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -293,6 +302,7 @@ export default function CoursePageTemplate({
           </div>
         </Container>
       </section>
+      )}
 
       </div>
 

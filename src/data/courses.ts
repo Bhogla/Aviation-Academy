@@ -3,7 +3,7 @@
  * Values sourced from content/_site-facts.md. ⚠️ marks items needing client confirmation.
  */
 
-export type CourseId = 'cpl' | 'a320' | 'cpss' | 'cabin-crew' | 'ground-staff';
+export type CourseId = 'cpl' | 'a320' | 'cpss' | 'cabin-crew' | 'ground-staff' | 'adapt' | 'cadet';
 
 export interface FeeRow {
   num: string;
@@ -144,6 +144,54 @@ export const COURSES: Course[] = [
       thumb: '/images/courses/ground-staff-thumb.webp',
       card:  '/images/courses/ground-staff-card.webp',
       alt:   'Airport ground staff member with a tablet on the apron',
+    },
+  },
+  {
+    id: 'adapt',
+    slug: '/courses/airline-pilot-selection-adapt',
+    title: 'Airline Pilot Selection & ADAPT Preparation',
+    shortTitle: 'ADAPT & Airline Selection',
+    tagline: 'Aptitude test preparation for cadet & direct-entry',
+    durationLabel: null,
+    modeLabel: 'COUNSELLING CALL FOR DETAILS',
+    eligibilityHighlights: [
+      'Class 12 students preparing a cadet pilot application',
+      'CPL holders preparing for direct-entry airline selection',
+      'Candidates with an ADAPT, CASS or COMPASS assessment booked',
+    ],
+    feePublic: null,
+    iconName: 'Brain',
+    targetAgeRange: null,
+    audience: 'Cadet and direct-entry applicants preparing for airline aptitude selection',
+    published: true,
+    image: {
+      thumb: '/images/courses/adapt-thumb.webp',
+      card:  '/images/courses/adapt-card.webp',
+      alt:   'ADAPT aptitude test preparation',
+    },
+  },
+  {
+    id: 'cadet',
+    slug: '/courses/cadet-pilot-preparation',
+    title: 'Cadet Pilot Programme Preparation',
+    shortTitle: 'Cadet Pilot Preparation',
+    tagline: 'Eligibility, selection and medical readiness',
+    durationLabel: null,
+    modeLabel: 'COUNSELLING CALL FOR DETAILS',
+    eligibilityHighlights: [
+      'Class 12 students considering a cadet pilot programme',
+      'Candidates unsure which airline programme fits them',
+      'Parents comparing cadet programmes and costs',
+    ],
+    feePublic: null,
+    iconName: 'PlaneTakeoff',
+    targetAgeRange: null,
+    audience: 'Students and families evaluating cadet pilot programmes in India',
+    published: true,
+    image: {
+      thumb: '/images/courses/cadet-thumb.webp',
+      card:  '/images/courses/cadet-card.webp',
+      alt:   'Cadet pilot programme preparation',
     },
   },
 ];

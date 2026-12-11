@@ -386,7 +386,7 @@ function ChapterContent({ chapter, index }: { chapter: FlightChapter; index: num
               height={36}
               className="h-9 w-9 shrink-0 rounded-full bg-sky-100 object-cover object-top ring-2 ring-white/40"
             />
-            <p className="type-small text-white hero-text-shadow">600+ aspirants mentored · DGCA-aligned syllabus · Online or in Dehradun</p>
+            <p className="type-small text-white hero-text-shadow">800+ aspirants mentored · DGCA-aligned syllabus · Online or in Dehradun</p>
           </div>
         </>
       )}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Plane, Shield, Headphones, Briefcase, PlaneTakeoff, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Plane, Shield, Headphones, Briefcase, PlaneTakeoff, Brain, type LucideIcon } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import PageHero from '@/components/page/PageHero';
 import SectionHeader from '@/components/page/SectionHeader';
@@ -23,6 +23,8 @@ const ICONS: Record<CourseId, LucideIcon> = {
   cpss: Shield,
   'cabin-crew': Headphones,
   'ground-staff': Briefcase,
+  adapt: Brain,
+  cadet: PlaneTakeoff,
 };
 
 const COMPARE: Record<CourseId, { bestFor: string; duration: string; age: string; education: string; mode: string; fee: string }> = {
@@ -64,6 +66,22 @@ const COMPARE: Record<CourseId, { bestFor: string; duration: string; age: string
     age: '18–27',
     education: '10+2 or graduate',
     mode: 'Dehradun',
+    fee: 'On counselling call',
+  },
+  adapt: {
+    bestFor: 'Clearing airline aptitude selection',
+    duration: 'On counselling call',
+    age: 'No age limit',
+    education: '10+2 (cadet) · CPL (direct entry)',
+    mode: 'On counselling call',
+    fee: 'On counselling call',
+  },
+  cadet: {
+    bestFor: 'Choosing and preparing for a cadet programme',
+    duration: 'On counselling call',
+    age: 'Varies by airline',
+    education: '10+2 with Physics & Maths',
+    mode: 'On counselling call',
     fee: 'On counselling call',
   },
 };

@@ -93,8 +93,7 @@ export default function HeroSection() {
               {/* Intro paragraph */}
               <HeroSlot>
                 <p className="type-body-lg mb-8 max-w-xl text-navy-100 text-pretty">
-                  DGCA ground school, CPSS coaching, cabin crew and airport careers. Mentored by Capt/Wg. Cdr (Retd.) Rohit Kadyan,
-                  ex-Indian Air Force.
+                  Every career mentored by a professional with 25+ years of experience in military and commercial aviation.
                 </p>
               </HeroSlot>
 
@@ -128,7 +127,7 @@ export default function HeroSection() {
                     className="h-9 w-9 shrink-0 rounded-full bg-sky-100 object-cover object-top ring-2 ring-white/40"
                   />
                   <p className="type-small text-navy-100">
-                    600+ aspirants mentored · DGCA-aligned syllabus · Online or in Dehradun
+                    800+ aspirants mentored · DGCA-aligned syllabus · Online or in Dehradun
                   </p>
                 </div>
               </HeroSlot>

@@ -189,7 +189,7 @@ export default function StyleguidePage() {
                 { className: 'type-body', label: 'body · Inter 400 · 1rem', text: 'Admission is subject to eligibility and document verification. Training timelines may vary with weather, operational factors and student performance.' },
                 { className: 'type-small', label: 'small · Inter 400/500 · 0.875rem', text: 'By submitting, you agree to be contacted by Future Wings Aviation Academy by phone or WhatsApp.' },
                 { className: 'type-kicker', label: 'kicker · JetBrains Mono 500 · 0.75rem · 0.14em tracking', text: 'CPL GROUND SCHOOL · DGCA EXAM PREP · ONLINE & OFFLINE' },
-                { className: 'type-stat', label: 'stat · Sora 700 · clamp(2.25rem,5vw,3.5rem)', text: '600+' },
+                { className: 'type-stat', label: 'stat · Sora 700 · clamp(2.25rem,5vw,3.5rem)', text: '800+' },
               ].map(({ className, label, text }) => (
                 <div key={className} className="pb-4 border-b border-line last:border-0">
                   <p className="type-small text-ink-muted mb-1">{label}</p>

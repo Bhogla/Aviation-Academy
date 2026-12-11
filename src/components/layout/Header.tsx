@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, ChevronDown, Plane, PlaneTakeoff, Shield, Users, Luggage, type LucideIcon } from 'lucide-react';
+import { Menu, ChevronDown, Plane, PlaneTakeoff, Shield, Users, Luggage, Brain, type LucideIcon } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { PUBLISHED_COURSES } from '@/data/courses';
 import Button from '@/components/ui/Button';
@@ -28,6 +28,8 @@ const COURSE_ICON: Record<string, { Icon: LucideIcon; tint: string }> = {
   cpss:           { Icon: Shield,       tint: 'bg-navy-100 text-navy-700' },
   'cabin-crew':   { Icon: Users,        tint: 'bg-amber-100 text-amber-800' },
   'ground-staff': { Icon: Luggage,      tint: 'bg-sky-100 text-sky-700' },
+  adapt:          { Icon: Brain,        tint: 'bg-sky-100 text-sky-700' },
+  cadet:          { Icon: PlaneTakeoff, tint: 'bg-sky-100 text-sky-800' },
 };
 
 function NavDropdown({
@@ -224,6 +226,19 @@ export default function Header({ onEnquiryOpen }: HeaderProps) {
               )}
             >
               How to Become a Pilot
+            </Link>
+
+            <Link
+              href="/blog"
+              className={cn(
+                'text-sm font-medium transition-colors duration-200 px-1',
+                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 focus-visible:rounded-sm',
+                pathname?.startsWith('/blog')
+                  ? 'text-sky-700 underline underline-offset-4 decoration-2 decoration-sky-700'
+                  : 'text-ink hover:text-sky-700'
+              )}
+            >
+              Blog
             </Link>
 
             {/* Fees dropdown */}

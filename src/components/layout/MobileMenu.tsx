@@ -23,8 +23,10 @@ const NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'All Courses', href: '/courses' },
   { label: 'How to Become a Pilot', href: '/howtobecomepilot' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Fee Structure', href: '/feestructure' },
   { label: 'Education Loan', href: '/educationloan' },
+  { label: 'Bank Details', href: '/bankdetails' },
   { label: 'Scholarship Quiz', href: '/scholarship-quiz' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -140,7 +142,7 @@ export default function MobileMenu({ isOpen, onClose, onEnquiryOpen }: MobileMen
           </div>
 
           {/* Navigation */}
-          <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-5 py-6">
+          <nav aria-label="Mobile navigation" className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-6" data-lenis-prevent style={{ WebkitOverflowScrolling: 'touch' }}>
             {/* Courses section */}
             <div className="mb-4">
               <p className="type-kicker text-sky-700 mb-3 px-3">Courses</p>

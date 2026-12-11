@@ -1,5 +1,6 @@
 import { PlaneTakeoff, Route, Gauge, Moon, Brain, Joystick, GraduationCap, BadgeCheck } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import Callout from '@/components/page/Callout';
 import CheckList from '@/components/page/CheckList';
 import { A320_PAY } from '@/data/coursePages';
@@ -212,6 +213,90 @@ export function CabinMentorship() {
           and specific, so you can clear airline assessment rounds with confidence.
         </p>
       </div>
+    </div>
+  );
+}
+
+/** ADAPT: "What this course is not" credibility panel. */
+export function AdaptDisclaimer() {
+  return (
+    <div className="rounded-[var(--radius-xl)] border border-line bg-cloud p-6 md:p-8">
+      <p className="type-kicker text-ink-muted">WHAT THIS COURSE IS NOT</p>
+      <div className="mt-3 space-y-4 type-body text-ink-muted text-pretty">
+        <p>
+          We don&apos;t have the real question bank, and nobody legitimately does. IndiGo does not publish cut-off
+          scores for the ADAPT — so any institute quoting you a target score is guessing. What we train is the
+          underlying capability and the exam temperament, which is the only part anyone can actually coach.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Cadet: the four cadet programmes running in India. */
+export function CadetProgrammes() {
+  const programmes = [
+    {
+      name: 'IndiGo',
+      text: 'The largest network, selecting through partner flight schools. Selection runs ADAPT assessment, then a group task, then a personal interview, after which successful candidates enrol and sign a Letter of Intent with IndiGo. Type rating on the Airbus A320.',
+    },
+    {
+      name: 'Air India',
+      text: 'DGCA theory in India, flying at partner schools in India or the United States, licence conversion, then a type rating. Open to Indian citizens and OCI holders aged 18–30, minimum height 158 cm, 60% in 10+2 with 60% in each of English, Mathematics and Physics. NIOS certificates are accepted.',
+    },
+    {
+      name: 'Akasa Air',
+      text: 'SkyCadet launched in June 2026: DGCA ground school, CPL flight training and a Boeing 737 MAX type rating, with training at Skynex Aero in Jalgaon and Dunes Aviation Academy in Bhavnagar.',
+    },
+    {
+      name: 'SpiceJet',
+      text: 'A cadet programme through Spice Star Academy, with a Letter of Intent and a type rating on the Boeing 737 or Q400.',
+    },
+  ];
+
+  return (
+    <div>
+      <Image
+        src="/images/courses/cadet-pathway.webp"
+        alt="Overview of cadet pilot programme pathways in India"
+        width={960}
+        height={540}
+        className="mb-8 w-full rounded-[var(--radius-xl)]"
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {programmes.map((p) => (
+          <div
+            key={p.name}
+            className="rounded-[var(--radius-xl)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)]"
+          >
+            <h3 className="type-h4 text-navy-700">{p.name}</h3>
+            <p className="mt-2 type-small text-ink-muted text-pretty">{p.text}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-6 rounded-[var(--radius-lg)] border border-line bg-cloud px-5 py-4 type-small text-ink-muted">
+        Programme details, eligibility and fees change between intakes. Last reviewed December 2026 — always
+        confirm current criteria with the airline before applying.
+      </p>
+    </div>
+  );
+}
+
+/** Cadet: "No Maths or Physics in Class 12?" panel with link to CPL page. */
+export function CadetNios() {
+  return (
+    <div className="rounded-[var(--radius-xl)] border border-dashed border-sky-300 bg-sky-50 p-6 md:p-8">
+      <h3 className="type-h4 text-navy-700">No Maths or Physics in Class 12?</h3>
+      <p className="mt-3 type-body text-ink-muted text-pretty">
+        NIOS is a legitimate route, and Air India accepts National Institute of Open Schooling certificates — but
+        it typically adds six months to a year, so start as early as possible.
+      </p>
+      <Link
+        href="/courses/commercial-pilot"
+        className="mt-4 inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline"
+      >
+        NIOS support in our CPL programme →
+      </Link>
     </div>
   );
 }

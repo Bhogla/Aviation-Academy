@@ -13,6 +13,8 @@ export interface BlogPost {
   summary: string;
   /** Related course link */
   cta: { text: string; href: string; label: string };
+  /** Optional link back to the pillar page */
+  pillarLink?: { label: string; href: string };
   Body: () => React.ReactElement;
 }
 
@@ -202,6 +204,7 @@ export const BLOG_POSTS: BlogPost[] = [
       href: '/courses/commercial-pilot',
       label: 'See the CPL programme',
     },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
     Body: GroundSchoolBody,
   },
   {
@@ -221,6 +224,7 @@ export const BLOG_POSTS: BlogPost[] = [
       href: '/howtobecomepilot#medicals',
       label: 'Read the full pilot guide',
     },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
     Body: MedicalBody,
   },
   {
@@ -240,6 +244,7 @@ export const BLOG_POSTS: BlogPost[] = [
       href: '/cpss',
       label: 'See CPSS coaching',
     },
+    pillarLink: { label: 'Read the full step-by-step pilot guide', href: '/howtobecomepilot' },
     Body: CpssBody,
   },
 ];

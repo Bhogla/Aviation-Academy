@@ -28,12 +28,14 @@ export const CONTACT = {
   addressFull:
     'GMS Road, Dehradun, Uttarakhand 248001',
   addressOneLine: 'GMS Road, Dehradun 248001',
-  phone1: '+91 86790 30325',
-  phone1Tel: 'tel:+918679030325',
-  phone2: '+91 86790 30326',
-  phone2Tel: 'tel:+918679030326',
-  whatsapp: '+91 86790 30325', // ⚠️ TODO: confirm this is the correct WhatsApp number
-  whatsappNumber: '918679030325', // used in wa.me links (no +, no spaces)
+  phone1: '+91 86792 34969',
+  phone1Tel: 'tel:+918679234969',
+  phone2: '+91 86790 30325',
+  phone2Tel: 'tel:+918679030325',
+  phone3: '+91 86790 30326',
+  phone3Tel: 'tel:+918679030326',
+  whatsapp: '+91 86792 34969',
+  whatsappNumber: '918679234969',
   email: 'futurewingsaviationinfo@gmail.com', // ⚠️ TODO: confirm
   hours: 'Monday to Saturday, 9:00 AM to 6:00 PM',
   hoursShort: 'Mon–Sat, 9 AM – 6 PM',
@@ -61,9 +63,9 @@ export const SOCIALS = {
 export const FOUNDER = {
   displayName: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan',
   role: 'Founder & Director',
-  credential: 'Ex-Indian Air Force · 25 Years of Military & Commercial Flying Experience',
-  bio: 'A seasoned aviation professional with 25 Years of Military & Commercial Flying Experience.',
-  studentsMentored: '600+',
+  credential: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan · 25+ Years of Military & Commercial Flying Experience',
+  bio: 'A seasoned aviation professional with 25+ Years of Military & Commercial Flying Experience.',
+  studentsMentored: '800+',
   teamExperience: '7–8 years of experience in pilot training and mentorship',
   image: {
     src: '/images/founder/wing-commander-rohit-sir-800.webp',
@@ -86,7 +88,7 @@ export interface Stat {
 }
 
 export const STATS: Stat[] = [
-  { value: '600', symbol: '+', label: 'Students Trained' },
+  { value: '800', symbol: '+', label: 'Students Trained' },
   { value: '85', symbol: '%', label: 'First-Attempt Success Rate' },
   { value: '4.8', symbol: '', label: 'Rated by Students' },
   { value: '5', symbol: '+', label: 'Years of Industry Experience' },
@@ -100,6 +102,8 @@ export const WA_MESSAGES = {
   cpss: 'Hi, I want to join CPSS coaching. When is the next batch?',
   cabinCrew: "Hi, I'm interested in the Cabin Crew course. Please share details.",
   groundStaff: "Hi, I'm interested in the Airport Ground Staff course. Please share details.",
+  adapt: "Hi, I'd like to know about ADAPT preparation and airline pilot selection coaching.",
+  cadet: "Hi, I'm exploring cadet pilot programmes. Can you help me understand my options?",
 } as const;
 
 // ── Announcement bar ─────────────────────────────────────────────────────────

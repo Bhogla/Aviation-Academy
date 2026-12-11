@@ -22,8 +22,8 @@ export interface FounderBlockProps {
 const IAF_CHIP: FounderChip = {
   position: 'bottom-left',
   icon: <Shield size={16} className="text-sky-700" aria-hidden />,
-  primary: 'Ex-Indian Air Force',
-  secondary: '25 Years of Military & Commercial Flying Experience',
+  primary: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan',
+  secondary: '25+ Years of Military & Commercial Flying Experience',
 };
 
 const STUDENTS_CHIP: FounderChip = {

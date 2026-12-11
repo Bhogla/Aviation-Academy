@@ -89,6 +89,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <p className="mt-1 type-body text-navy-700 text-pretty">{post.summary}</p>
                 </div>
               </div>
+              {post.pillarLink && (
+                <div className="mb-10 flex items-center gap-3 rounded-[var(--radius-lg)] border border-line bg-cloud px-5 py-4">
+                  <ArrowRight size={16} className="shrink-0 text-sky-700" aria-hidden />
+                  <p className="type-small text-ink-muted">
+                    This article is part of our complete guide:{' '}
+                    <Link href={post.pillarLink.href} className="font-semibold text-sky-700 hover:underline">
+                      {post.pillarLink.label}
+                    </Link>
+                  </p>
+                </div>
+              )}
               <div className="prose-fw">
                 <Body />
               </div>

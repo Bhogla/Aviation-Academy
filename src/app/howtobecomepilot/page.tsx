@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, PenLine, ArrowRight } from 'lucide-react';
+import { Clock, PenLine, ArrowRight, BookOpen } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 import PageHero from '@/components/page/PageHero';
@@ -10,6 +10,8 @@ import JsonLd from '@/components/page/JsonLd';
 import TocNav, { type TocItem } from '@/components/page/TocNav';
 import EnquiryButton from '@/components/enquiry/EnquiryButton';
 import CTABand from '@/components/layout/CTABand';
+import { BLOG_POSTS } from '@/data/blog';
+import PostCover from '@/components/blog/PostCover';
 import { abs, SITE_URL } from '@/lib/schema';
 
 const UPDATED = 'November 2026';
@@ -287,6 +289,12 @@ export default function HowToBecomePilotPage() {
                   <li>Prepare for each airline&apos;s written tests, simulator checks and interviews.</li>
                   <li>Once selected, you&apos;ll do a type rating to fly that airline&apos;s specific aircraft.</li>
                 </ul>
+                <Callout variant="note" title="Want the Air Force route instead?">
+                  If you&apos;re aiming for the Indian Air Force, Army or Navy flying branch, you&apos;ll face the CPSS — a one-attempt aptitude test.{' '}
+                  <Link href="/blog/cpss-one-attempt-explained" className="font-semibold text-sky-700 underline underline-offset-2">
+                    CPSS explained: what it tests and how to prepare
+                  </Link>
+                </Callout>
               </section>
 
               <section id="tips">
@@ -324,6 +332,33 @@ export default function HowToBecomePilotPage() {
                   <Button variant="outline" href="/courses/commercial-pilot">
                     Explore the CPL Programme
                   </Button>
+                </div>
+              </section>
+
+              {/* Read next — blog cards */}
+              <section className="not-prose">
+                <div className="flex items-center gap-3">
+                  <BookOpen size={20} className="text-sky-700" aria-hidden />
+                  <h2 className="type-h3 text-navy-700">Read next</h2>
+                </div>
+                <p className="mt-2 type-body text-ink-muted">Deep dives on the topics covered in this guide.</p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {BLOG_POSTS.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/blog/${p.slug}`}
+                      className="group flex flex-col overflow-hidden rounded-[var(--radius-xl)] border border-line bg-canvas transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-[var(--shadow-md)]"
+                    >
+                      <PostCover post={p} className="aspect-[16/8]" />
+                      <div className="flex flex-1 flex-col p-4">
+                        <p className="type-kicker text-sky-700">{p.category.toUpperCase()}</p>
+                        <h3 className="mt-1 text-sm font-semibold leading-snug text-navy-700 group-hover:text-sky-700 text-balance">{p.title}</h3>
+                        <p className="mt-2 flex items-center gap-3 text-xs text-ink-muted">
+                          <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden /> {p.readingTime}</span>
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </section>
             </article>

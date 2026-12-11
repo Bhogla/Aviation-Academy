@@ -70,7 +70,7 @@ export interface CoursePageData {
   testimonialIds: string[];
   faqs: Faq[];
   cta: { heading: string; text: string };
-  waKey: 'cpl' | 'a320' | 'cpss' | 'cabinCrew' | 'groundStaff';
+  waKey: 'cpl' | 'a320' | 'cpss' | 'cabinCrew' | 'groundStaff' | 'adapt' | 'cadet';
 }
 
 const toRows = (rows: CourseFeeRow[]) => rows.map((r) => ({ num: r.num, label: r.milestone, amount: r.amount }));
@@ -574,6 +574,146 @@ export const COURSE_PAGES: Record<CourseId, CoursePageData> = {
       text: "Book a free call. We'll explain the roles and how quickly you can be interview-ready.",
     },
     waKey: 'groundStaff',
+  },
+
+  // ────────────────────────────────────────────────────────────────────────────
+  adapt: {
+    id: 'adapt',
+    path: '/courses/airline-pilot-selection-adapt',
+    crumb: 'ADAPT & Airline Selection',
+    meta: {
+      title: 'ADAPT Preparation · Airline Pilot Selection',
+      description:
+        'Structured ADAPT, CASS and COMPASS preparation for cadet and direct-entry airline pilot selection. Mock assessments, scored feedback.',
+    },
+    hero: {
+      kicker: 'AIRLINE PILOT SELECTION',
+      title: 'Clear the test that stops most people.',
+      intro:
+        "Most cadet applicants are not rejected for poor flying. They're rejected at the aptitude screen, long before anyone looks at a logbook.",
+      primaryLabel: 'Book Free Counselling',
+    },
+    glance: [
+      { icon: Brain, label: 'Focus', value: 'ADAPT, CASS, COMPASS' },
+      { icon: Target, label: 'For', value: 'Cadet & direct-entry' },
+      { icon: Gauge, label: 'Method', value: 'Mock assessments & coaching' },
+      { icon: Users, label: 'Details', value: 'On counselling call' },
+    ],
+    overview: {
+      title: 'What the ADAPT test actually is',
+      paragraphs: [
+        'ADAPT is a specialist aviation psychometric platform from Symbiotics, aligned with IATA, ICAO and EASA guidelines. It measures the core eight ICAO pilot competencies and is used by airlines and training organisations for both cadet and direct-entry selection. The battery combines cognitive reasoning tests, a personality questionnaire, a multitasking tool, coordination tests and knowledge assessments. IndiGo uses it in its cadet pilot programme.',
+        "It isn't a syllabus you can memorise. ADAPT reports Sten scores and a \"Learning Scale\" that tracks how quickly a candidate improves — the test is partly measuring how fast you adapt, not only what you already know. That is exactly what structured practice changes.",
+      ],
+    },
+    eligibility: {
+      title: 'Who this is for',
+      items: [
+        'Class 12 students preparing a cadet pilot application',
+        'CPL holders preparing for direct-entry airline selection',
+        'Anyone with an ADAPT, CASS or COMPASS assessment already booked',
+        "Candidates who've been rejected once and still don't know why",
+      ],
+    },
+    curriculum: {
+      kicker: 'WHAT WE COVER',
+      title: 'Eight areas of structured practice',
+      list: [
+        'Numerical and verbal reasoning under hard time limits',
+        'Spatial awareness and 3D orientation',
+        'Psychomotor coordination and multitasking',
+        'Working memory and workload management',
+        'Aviation knowledge and applied physics',
+        'The personality questionnaire — answering honestly and consistently across hundreds of items',
+        'Full mock assessments under exam conditions, with scored feedback',
+        'Group task and panel interview practice',
+      ],
+    },
+    steps: {
+      title: '',
+      items: [],
+    },
+    fees: { title: 'Course fee', onCall: true },
+    outcomes: {
+      kicker: '',
+      title: '',
+      tiles: [],
+    },
+    testimonialIds: [],
+    faqs: [],
+    cta: {
+      heading: 'Find out where you stand.',
+      text: "Book a free call. We'll assess your profile and tell you what to work on before your assessment day.",
+    },
+    waKey: 'adapt',
+  },
+
+  // ────────────────────────────────────────────────────────────────────────────
+  cadet: {
+    id: 'cadet',
+    path: '/courses/cadet-pilot-preparation',
+    crumb: 'Cadet Pilot Preparation',
+    meta: {
+      title: 'Cadet Pilot Programme Preparation',
+      description:
+        'Eligibility audit, Class 1 medical readiness, ADAPT preparation and honest guidance for IndiGo, Air India, Akasa and SpiceJet cadet programmes.',
+    },
+    hero: {
+      kicker: 'CADET PILOT PROGRAMMES',
+      title: "Before you spend a crore, find out if you're eligible.",
+      intro:
+        "A cadet seat is one of the largest financial commitments a family makes. We help you work out which programme fits you, whether you qualify, and what the selection really involves.",
+      primaryLabel: 'Book Free Counselling',
+    },
+    glance: [
+      { icon: Target, label: 'Focus', value: 'Cadet programme readiness' },
+      { icon: Users, label: 'For', value: 'Students & parents' },
+      { icon: ShieldCheck, label: 'Includes', value: 'Medical & eligibility audit' },
+      { icon: Brain, label: 'Details', value: 'On counselling call' },
+    ],
+    overview: {
+      title: 'What a cadet programme is',
+      paragraphs: [
+        "A self-funded route from zero flying experience to an airline First Officer seat — ground school, CPL flight training, then a type rating on the airline's aircraft. You apply through the airline or its partner school, clear selection, and sign a Letter of Intent.",
+      ],
+    },
+    eligibility: {
+      title: 'Two things most people learn too late',
+      items: [
+        "Your medical deadline differs by airline. Akasa, SpiceJet and IndiGo accept a Class 2 medical at selection; IndiGo and Air India want the Class 1 before training begins. Discovering a Class 1 problem after you've paid is the most expensive mistake in this process — we send you for it first.",
+        "Finishing isn't the same as a job. SpiceJet's academy calls it an assured job; Akasa's page says finishing does not guarantee one. Read your contract before you sign, and we'll read it with you.",
+      ],
+    },
+    curriculum: {
+      kicker: 'WHAT WE COVER',
+      title: 'From eligibility to interview day',
+      list: [
+        'Eligibility audit against every live programme',
+        'Class 1 medical readiness',
+        'NIOS planning where needed',
+        'ADAPT preparation',
+        'Group task and interview practice',
+        'Document preparation',
+        'An honest conversation with parents about cost and loan options',
+      ],
+    },
+    steps: {
+      title: '',
+      items: [],
+    },
+    fees: { title: 'Programme fee', onCall: true },
+    outcomes: {
+      kicker: '',
+      title: '',
+      tiles: [],
+    },
+    testimonialIds: [],
+    faqs: [],
+    cta: {
+      heading: 'Start with the facts, not the brochure.',
+      text: "Book a free call. We'll check your eligibility against every live cadet programme and tell you exactly where you stand.",
+    },
+    waKey: 'cadet',
   },
 };
 

@@ -17,6 +17,8 @@ interface PageHeroProps {
   footnote?: React.ReactNode;
   /** Right-hand visual on desktop (image, illustration, card). Shown below the text on mobile. */
   aside?: React.ReactNode;
+  /** Full-width row below the text column, outside the max-w-2xl constraint. */
+  banner?: React.ReactNode;
   /** Extra bottom padding when something overlaps the hero's bottom edge. */
   overlap?: boolean;
   className?: string;
@@ -31,6 +33,7 @@ export default function PageHero({
   actions,
   footnote,
   aside,
+  banner,
   overlap = false,
   className,
 }: PageHeroProps) {
@@ -92,6 +95,12 @@ export default function PageHero({
             </Reveal>
           )}
         </div>
+
+        {banner && (
+          <Reveal delay={0.25} variant="fade">
+            <div className="mt-8">{banner}</div>
+          </Reveal>
+        )}
       </Container>
     </section>
   );

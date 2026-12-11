@@ -128,6 +128,7 @@ export default function Footer() {
                 <div className="type-small text-navy-200 space-y-1">
                   <a href={CONTACT.phone1Tel} className="block whitespace-nowrap hover:text-white transition-colors">{CONTACT.phone1}</a>
                   <a href={CONTACT.phone2Tel} className="block whitespace-nowrap hover:text-white transition-colors">{CONTACT.phone2}</a>
+                  <a href={CONTACT.phone3Tel} className="block whitespace-nowrap hover:text-white transition-colors">{CONTACT.phone3}</a>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">

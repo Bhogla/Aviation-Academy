@@ -29,9 +29,9 @@ import { FOUNDER, STATS } from '@/data/site';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'About Us | Pilot Preparation Institute in Dehradun',
+  title: 'About Us | Aviation Training Institute in Dehradun',
   description:
-    'Future Wings Aviation Academy is a pilot preparation and mentorship institute in Dehradun, founded by Capt/Wg. Cdr (Retd.) Rohit Kadyan. Honest counselling, disciplined training.',
+    'Future Wings Aviation Academy is a Dehradun-based preparation and mentorship institute for Commercial Pilot, Cabin Crew, Airport Ground Staff and CPSS aspirants. Honest counselling, disciplined training.',
   alternates: { canonical: abs('/about') },
   openGraph: { url: abs('/about'), title: 'About Future Wings Aviation Academy' },
 };
@@ -94,8 +94,8 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ name: 'About', href: '/about' }]}
         kicker="ABOUT US"
-        title="Preparing pilots the honest way."
-        intro="Future Wings Aviation Academy is a pilot preparation and mentorship institute in Dehradun. We help students and parents make the right decision at every stage, from Class 12 to the cockpit."
+        title="Preparing aviation professionals the honest way."
+        intro="Future Wings Aviation Academy is a Dehradun-based preparation and mentorship institute for Commercial Pilot, Cabin Crew, Airport Ground Staff and CPSS aspirants. We help students and parents make the right decision at every stage, from Class 12 onwards."
         actions={
           <>
             <EnquiryButton />
@@ -184,7 +184,7 @@ export default function AboutPage() {
                   Future Wings classroom: preparation, precision and personal responsibility.
                 </p>
                 <p>
-                  Over the years he has mentored more than 600 aspiring pilots through DGCA exams, medical clearances,
+                  Over the years he has mentored more than 800 aspiring pilots through DGCA exams, medical clearances,
                   flying school selection and career planning. He still meets students and parents personally, because
                   he believes the first conversation decides the whole journey.
                 </p>
