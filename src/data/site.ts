@@ -51,12 +51,12 @@ export const CONTACT = {
 } as const;
 
 // ── Social profiles ──────────────────────────────────────────────────────────
-// Set to null until confirmed; null values are hidden in the footer
+// Null values are hidden in the footer; the type stays string | null.
 export const SOCIALS = {
-  instagram: null as string | null, // ⚠️ TODO: confirm full URL for @futurewingsaviationacademy
-  youtube: null as string | null,   // ⚠️ TODO: confirm full URL for @futurewingsaviationacademy
-  facebook: null as string | null,  // ⚠️ TODO: confirm full URL for /futurewingsaviation
-  linkedin: null as string | null,  // ⚠️ TODO: confirm
+  instagram: 'https://www.instagram.com/futurewingsaviationacademy/' as string | null,
+  youtube: 'https://www.youtube.com/@futurewingsaviationacademy' as string | null,
+  facebook: 'https://www.facebook.com/futurewingsaviation' as string | null,
+  linkedin: 'https://www.linkedin.com/company/future-wings-aviation-academy/' as string | null,
 } as const;
 
 // ── Founder ──────────────────────────────────────────────────────────────────
@@ -77,6 +77,16 @@ export const FOUNDER = {
     width: 1426,
     height: 1313,
     alt: 'Capt/Wg. Cdr (Retd.) Rohit Kadyan, Founder and Director of Future Wings Aviation Academy, in pilot uniform',
+  },
+  imageLandscape: {
+    src: '/images/founder/founder-landscape-980.webp',
+    srcSet:
+      '/images/founder/founder-landscape-640.webp 640w,' +
+      '/images/founder/founder-landscape-980.webp 980w,' +
+      '/images/founder/founder-landscape-1472.webp 1472w',
+    width: 1472,
+    height: 1088,
+    alt: 'Capt. Rohit Kadyan, Founder and Director of Future Wings Aviation Academy, in uniform',
   },
 } as const;
 
@@ -111,6 +121,43 @@ export function getAnnouncementBarText(): string | null {
   if (!BATCH_DATES.cpl) return null;
   return `Next CPL ground school batch starts ${BATCH_DATES.cpl}. Limited seats.`;
 }
+
+// ── Brochures ───────────────────────────────────────────────────────────────
+export interface Brochure {
+  slug: string;
+  title: string;
+  description: string;
+  file: string;
+  size: string;
+  pages: number;
+}
+
+export const BROCHURES: Brochure[] = [
+  {
+    slug: 'cpl-prospectus',
+    title: 'Commercial Pilot Prospectus',
+    description: 'Detailed programme overview, eligibility, fees and flying school pathways for aspiring commercial pilots.',
+    file: '/brochures/future-wings-commercial-pilot-prospectus-2026.pdf',
+    size: '4.0 MB',
+    pages: 11,
+  },
+  {
+    slug: 'cabin-crew-ground-staff',
+    title: 'Cabin Crew & Ground Staff Brochure',
+    description: 'Course structure, placement support and career outcomes for cabin crew and airport ground staff training.',
+    file: '/brochures/future-wings-cabin-crew-ground-staff-brochure-2026.pdf',
+    size: '2.0 MB',
+    pages: 6,
+  },
+  {
+    slug: 'corporate-profile',
+    title: 'Corporate Profile',
+    description: 'An overview of Future Wings Aviation Academy — our mission, team, training programmes and partnerships.',
+    file: '/brochures/future-wings-corporate-profile-2026.pdf',
+    size: '3.0 MB',
+    pages: 12,
+  },
+];
 
 // ── Flying school partners (carousel) ───────────────────────────────────────
 export interface Partner {

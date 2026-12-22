@@ -33,6 +33,8 @@ interface CoursePageTemplateProps {
   outcomesContent?: React.ReactNode;
   /** Extra content inside the curriculum section, after the subjects */
   afterCurriculum?: React.ReactNode;
+  /** Content placed after the last content section and before the final CTA */
+  beforeCta?: React.ReactNode;
   batchKey?: keyof typeof BATCH_DATES;
 }
 
@@ -42,6 +44,7 @@ export default function CoursePageTemplate({
   afterOverview,
   outcomesContent,
   afterCurriculum,
+  beforeCta,
   batchKey,
 }: CoursePageTemplateProps) {
   const course = getCourse(data.id);
@@ -305,6 +308,14 @@ export default function CoursePageTemplate({
       )}
 
       </div>
+
+      {beforeCta && (
+      <section className="py-16 md:py-24">
+        <Container>
+          {beforeCta}
+        </Container>
+      </section>
+      )}
 
       <FinalCtaSection heading={data.cta.heading} text={data.cta.text} defaultCourse={data.id} />
 

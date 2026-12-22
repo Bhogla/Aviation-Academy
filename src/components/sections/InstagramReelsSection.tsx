@@ -1,11 +1,18 @@
 'use client';
 
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { X } from 'lucide-react';
+import { X, Youtube, Facebook, Linkedin } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import Kicker from '@/components/ui/Kicker';
+import { SOCIALS } from '@/data/site';
 
-const INSTAGRAM_PROFILE = 'https://www.instagram.com/futurewingsaviationacademy/';
+const INSTAGRAM_PROFILE = SOCIALS.instagram ?? 'https://www.instagram.com/futurewingsaviationacademy/';
+
+const SECONDARY_LINKS = [
+  { url: SOCIALS.youtube, icon: Youtube, label: 'Future Wings on YouTube' },
+  { url: SOCIALS.facebook, icon: Facebook, label: 'Future Wings on Facebook' },
+  { url: SOCIALS.linkedin, icon: Linkedin, label: 'Future Wings on LinkedIn' },
+] as const;
 
 const REELS = [
   {
@@ -299,7 +306,7 @@ export default function InstagramReelsSection() {
     <section className="py-16 md:py-24 bg-cloud" aria-label="Instagram reels">
       <Container>
         {/* Header row */}
-        <div className="mb-10 md:mb-12 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="mb-10 md:mb-12 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xl">
             <Kicker>FROM OUR INSTAGRAM</Kicker>
             <h2 className="type-h2 text-navy-700 text-balance">
@@ -308,16 +315,68 @@ export default function InstagramReelsSection() {
             <p className="mt-4 type-body text-ink-muted text-pretty">
               Short answers to the questions we get asked most — from our Founder &amp; Director and our team.
             </p>
+
+            {/* Mobile: social links below paragraph */}
+            <div className="mt-5 flex items-center gap-3 md:hidden">
+              {INSTAGRAM_PROFILE && (
+                <a
+                  href={INSTAGRAM_PROFILE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  @futurewingsaviationacademy <span aria-hidden>&rarr;</span>
+                </a>
+              )}
+              {SECONDARY_LINKS.map(({ url, icon: Icon, label }) =>
+                url ? (
+                  <a
+                    key={label}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex items-center justify-center w-11 h-11 rounded-full text-sky-700 hover:text-sky-800 hover:bg-sky-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                  >
+                    <Icon size={16} aria-hidden />
+                  </a>
+                ) : null,
+              )}
+            </div>
           </div>
-          <a
-            href={INSTAGRAM_PROFILE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 shrink-0 text-sm font-semibold text-sky-700 hover:text-sky-800 transition-colors sm:mt-2"
-          >
-            <InstagramIcon className="w-4 h-4" />
-            @futurewingsaviationacademy <span aria-hidden>&rarr;</span>
-          </a>
+
+          {/* Desktop: right-aligned social group */}
+          <div className="hidden md:flex md:flex-col md:items-end md:shrink-0 md:mt-2 md:gap-2">
+            <a
+              href={INSTAGRAM_PROFILE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-800 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+            >
+              <InstagramIcon className="w-4 h-4" />
+              @futurewingsaviationacademy <span aria-hidden>&rarr;</span>
+            </a>
+            <div className="flex flex-col items-end gap-1.5">
+              <span className="text-xs text-ink-muted">Also follow us</span>
+              <div className="flex items-center gap-1">
+                {SECONDARY_LINKS.map(({ url, icon: Icon, label }) =>
+                  url ? (
+                    <a
+                      key={label}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex items-center justify-center w-11 h-11 rounded-full text-ink-muted hover:text-sky-700 hover:bg-sky-50 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                    >
+                      <Icon size={16} aria-hidden />
+                    </a>
+                  ) : null,
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Cards */}

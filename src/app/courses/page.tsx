@@ -7,7 +7,9 @@ import SectionHeader from '@/components/page/SectionHeader';
 import Reveal from '@/components/page/Reveal';
 import EnquiryButton from '@/components/enquiry/EnquiryButton';
 import CTABand from '@/components/layout/CTABand';
+import BrochureDownload from '@/components/sections/BrochureDownload';
 import { PUBLISHED_COURSES, type CourseId } from '@/data/courses';
+import { BROCHURES } from '@/data/site';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -235,6 +237,13 @@ export default function CoursesPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Brochures */}
+      <section className="bg-cloud py-16 md:py-24">
+        <Container>
+          <BrochureDownload brochures={BROCHURES} />
         </Container>
       </section>
 

@@ -6,7 +6,8 @@ import PageHero from '@/components/page/PageHero';
 import SectionHeader from '@/components/page/SectionHeader';
 import EnquiryForm from '@/components/forms/EnquiryForm';
 import FindUsCard, { DIRECTIONS_URL } from '@/components/contact/FindUsCard';
-import { CONTACT, FOUNDER, TRAVEL, WA_MESSAGES } from '@/data/site';
+import BrochureDownload from '@/components/sections/BrochureDownload';
+import { CONTACT, FOUNDER, TRAVEL, WA_MESSAGES, BROCHURES } from '@/data/site';
 import { waLink } from '@/lib/whatsapp';
 import { abs } from '@/lib/schema';
 
@@ -107,6 +108,13 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Downloads */}
+      <section className="pb-16 md:pb-20">
+        <Container>
+          <BrochureDownload brochures={BROCHURES} />
         </Container>
       </section>
 

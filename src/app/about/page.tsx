@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   Eye,
@@ -13,6 +12,15 @@ import {
   Sparkles,
   MessagesSquare,
   ArrowRight,
+  BookOpen,
+  Shield,
+  Plane,
+  Mic,
+  BrainCircuit,
+  Users,
+  Globe,
+  GraduationCap,
+  Landmark,
 } from 'lucide-react';
 import Container from '@/components/ui/Container';
 import PageHero from '@/components/page/PageHero';
@@ -25,7 +33,9 @@ import Button from '@/components/ui/Button';
 import FounderBlock from '@/components/sections/FounderBlock';
 import CTABand from '@/components/layout/CTABand';
 import PhotoFrameCarousel from '@/components/course/PhotoFrameCarousel';
-import { FOUNDER, STATS } from '@/data/site';
+import BrochureDownload from '@/components/sections/BrochureDownload';
+import { FOUNDER, STATS, BROCHURES } from '@/data/site';
+import CompassAircraft from '@/components/page/CompassAircraft';
 import { abs } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -65,27 +75,101 @@ const FACILITIES = [
   { icon: MessagesSquare, title: 'Counselling room', text: 'Private space for students and parents to talk it through.' },
 ];
 
-// ⚠️ names and roles to be confirmed by the client
-const TEAM = [
+interface TeamMember {
+  initials: string;
+  name: string;
+  role: string;
+  bio: string;
+}
+
+const INSTRUCTORS: TeamMember[] = [
   {
-    src: '/images/photos/faculty-01-formal.webp',
-    width: 674,
-    height: 1200,
-    position: '50% 18%',
-    name: 'Faculty member',
-    role: 'Aviation Faculty',
-    line: 'Guides students through ground classes and interview preparation.',
+    initials: 'RK',
+    name: 'Capt. Rohit Kadyan',
+    role: 'Founder & Chief Instructor',
+    bio: 'Ex-Wing Commander, Indian Air Force, with 25+ years in flying operations, discipline and aviation training. He leads the academy with a vision to nurture confident, globally competent pilots.',
   },
   {
-    src: '/images/photos/faculty-02-cabin-trainer-classroom.webp',
-    width: 900,
-    height: 1200,
-    position: '50% 25%',
-    name: 'Faculty member',
-    role: 'Cabin Crew Trainer',
-    line: 'Leads grooming, service and safety training for cabin crew batches.',
+    initials: 'SC',
+    name: 'Capt. Sanjeev Chakraborty',
+    role: 'Senior Instructor & Advisor',
+    bio: 'A seasoned aviation professional with decades of experience in civil aviation, providing strategic guidance, technical mentorship and industry insight across our training programmes.',
+  },
+  {
+    initials: 'CT',
+    name: 'Capt. Taran',
+    role: 'Instructor',
+    bio: 'An accomplished commercial pilot focused on practical flight instruction, bringing real-world flying experience into the classroom to build strong concepts and a professional mindset.',
   },
 ];
+
+const STUDENT_SUCCESS: TeamMember[] = [
+  {
+    initials: 'PK',
+    name: 'Priyansh Kandwal',
+    role: 'Business & Operations Manager',
+    bio: 'Oversees strategic partnerships, operations and business development, building the industry connections our students draw on.',
+  },
+  {
+    initials: 'AN',
+    name: 'Abhilasha Negi',
+    role: 'Admission Counsellor',
+    bio: 'Guides aspiring pilots and their families through admission with clarity and care, with personalised counselling on the right path for each student.',
+  },
+  {
+    initials: 'KP',
+    name: 'Kajal Panwar',
+    role: 'Aviation Faculty',
+    bio: 'Over three years across airport operations and inflight services — IndiGo AOCS, then cabin crew with Go First and IndiGo. Brings practical insight into safety, emergency procedures and passenger experience.',
+  },
+  {
+    initials: 'A',
+    name: 'Anjali',
+    role: 'Aviation & Grooming Faculty',
+    bio: 'Over four years in airport operations, passenger service and personality development, including IndiGo’s AOCS department. Teaches professional etiquette, communication and corporate presentation for customer-facing aviation roles.',
+  },
+];
+
+const COMPASS_SERVICES = [
+  { icon: BookOpen, title: 'DGCA Ground Classes', text: 'CPL, PPL and ATPL theory with structured, exam-focused coaching.' },
+  { icon: Shield, title: 'AFCAT & CPSS Preparation', text: 'Written-exam and aptitude preparation for Air Force flying branch candidates.' },
+  { icon: Plane, title: 'Airline Test Preparation', text: 'Preparation for the assessment formats airlines use, including COMPASS, ADAPT and cut-e / Aon.' },
+  { icon: Mic, title: 'Airline Interview Preparation', text: 'Mock interviews, panel practice and structured feedback.' },
+  { icon: BrainCircuit, title: 'Psychometric Analysis', text: 'Aptitude and personality assessment to understand where you stand before an airline measures it.' },
+  { icon: Users, title: 'One-on-One Mentorship', text: 'Personal guidance that does not end with the final examination.' },
+  { icon: Globe, title: 'Global Career Pathways', text: 'Support from preparation through to placement, for routes in India and overseas.' },
+  { icon: GraduationCap, title: 'Aviation for Schools', text: 'Awareness classes and career guidance delivered to schools and their students.' },
+  { icon: Landmark, title: 'Educational Loan (Credila)', text: 'Assistance preparing and submitting an education loan application.' },
+];
+
+const PILLARS = [
+  'Expert Instructors',
+  'Personalised Mentorship',
+  'Hands-on Simulation',
+  'Dedicated Resources',
+  'Interactive Live Sessions',
+];
+
+function TeamCard({ member, delay }: { member: TeamMember; delay: number }) {
+  return (
+    <Reveal key={member.name} delay={delay} className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-canvas shadow-[var(--shadow-sm)]">
+      <div className="flex items-center gap-4 p-5 pb-0">
+        <span
+          aria-hidden
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl font-display text-lg font-bold tracking-wide text-white"
+          style={{ backgroundColor: '#183961' }}
+        >
+          {member.initials}
+        </span>
+        <div className="min-w-0">
+          <p className="type-body font-semibold text-navy-700 truncate">{member.name}</p>
+          <p className="type-small text-sky-700">{member.role}</p>
+        </div>
+      </div>
+      <p className="mt-3 flex-1 px-5 pb-5 type-small text-ink-muted text-pretty">{member.bio}</p>
+    </Reveal>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -246,51 +330,97 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Team + facilities */}
-      <section className="bg-cloud py-16 md:py-24">
+      {/* Team */}
+      <section className="bg-cloud py-16 md:py-24" aria-label="Our team">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <SectionHeader
+            kicker="OUR TEAM"
+            title="Guided by experience. Taught by professionals."
+            intro="Our strength is our people — aviation professionals and counsellors who stay with a student from the first eligibility conversation to flying induction."
+          />
+
+          <div className="space-y-12">
+            {/* Instructors & Advisory */}
             <div>
-              <SectionHeader
-                kicker="THE TEAM"
-                title="The people who'll guide you."
-                intro="Our instructors, counsellors and mentors bring 7 to 8 years of experience in pilot training and aviation careers. Many come from defence and civil aviation backgrounds."
-              />
-              <div className="grid gap-5 sm:grid-cols-2">
-                {TEAM.map((t) => (
-                  <Reveal key={t.src} className="overflow-hidden rounded-[var(--radius-lg)] border border-line bg-canvas">
-                    <div className="relative aspect-[4/5] bg-sky-100">
-                      <Image
-                        src={t.src}
-                        alt={`${t.role} at Future Wings Aviation Academy`}
-                        fill
-                        sizes="(min-width:1024px) 260px, (min-width:640px) 45vw, 90vw"
-                        className="object-cover"
-                        style={{ objectPosition: t.position }}
-                      />
-                    </div>
-                    <div className="p-5">
-                      <p className="type-kicker text-sky-700">{t.role}</p>
-                      <p className="mt-2 type-small text-ink-muted text-pretty">{t.line}</p>
-                    </div>
-                  </Reveal>
+              <h3 className="type-kicker mb-6 text-sky-700">Instructors &amp; Advisory</h3>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {INSTRUCTORS.map((m, i) => (
+                  <TeamCard key={m.name} member={m} delay={i * 0.05} />
                 ))}
               </div>
             </div>
-            <div className="lg:pt-2">
-              <SectionHeader kicker="ON CAMPUS" title="Built for focused preparation." />
-              <IconTiles items={FACILITIES} columns={2} />
-              <div className="mt-6 rounded-[var(--radius-lg)] border border-dashed border-sky-300 bg-canvas p-6">
-                <p className="type-body text-navy-700">
-                  <strong className="font-semibold">Can&apos;t move to Dehradun?</strong> Join live online classes
-                  with the same faculty and the same syllabus.
-                </p>
-                <Link href="/courses" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline">
-                  See online options <ArrowRight size={16} aria-hidden />
-                </Link>
+
+            {/* Student Success */}
+            <div>
+              <h3 className="type-kicker mb-6 text-sky-700">Student Success</h3>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {STUDENT_SUCCESS.map((m, i) => (
+                  <TeamCard key={m.name} member={m} delay={i * 0.05} />
+                ))}
               </div>
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Facilities */}
+      <section className="py-16 md:py-24" aria-label="Campus facilities">
+        <Container>
+          <SectionHeader kicker="ON CAMPUS" title="Built for focused preparation." />
+          <IconTiles items={FACILITIES} columns={2} />
+          <div className="mt-6 rounded-[var(--radius-lg)] border border-dashed border-sky-300 bg-canvas p-6">
+            <p className="type-body text-navy-700">
+              <strong className="font-semibold">Can&apos;t move to Dehradun?</strong> Join live online classes
+              with the same faculty and the same syllabus.
+            </p>
+            <Link href="/courses" className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sky-700 hover:underline">
+              See online options <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Pilot's Compass */}
+      <section className="bg-cloud py-16 md:py-24" aria-label="The Pilot's Compass">
+        <Container>
+          <div className="relative">
+            <CompassAircraft />
+            <SectionHeader
+              kicker="THE PILOT'S COMPASS"
+              title="Your cockpit career begins here"
+              intro="A complete learning pathway from DGCA ground classes to airline interview preparation, with expert guidance at every step."
+            />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {COMPASS_SERVICES.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.04} className="rounded-[var(--radius-lg)] border border-line bg-canvas p-6 shadow-[var(--shadow-sm)]">
+                <s.icon size={24} className="text-sky-700" aria-hidden />
+                <h3 className="mt-3 type-body font-semibold text-navy-700">{s.title}</h3>
+                <p className="mt-1.5 type-small text-ink-muted text-pretty">{s.text}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <p className="mt-4 text-center font-mono text-xs font-medium uppercase tracking-[0.2em] text-navy-700/50">
+            Dream · Prepare · Fly
+          </p>
+
+          <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-[var(--radius-xl)] border border-line bg-canvas px-6 py-5">
+            {PILLARS.map((p, i) => (
+              <span key={p} className="flex items-center gap-6 type-small font-medium text-navy-700">
+                {i > 0 && <span aria-hidden className="text-sky-300">·</span>}
+                {p}
+              </span>
+            ))}
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* Brochure */}
+      <section className="py-16 md:py-24">
+        <Container>
+          <BrochureDownload brochures={BROCHURES.filter((b) => b.slug === 'corporate-profile')} />
         </Container>
       </section>
 

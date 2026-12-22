@@ -3,8 +3,10 @@ import { notFound } from 'next/navigation';
 import CoursePageTemplate from '@/components/course/CoursePageTemplate';
 import { FounderPanel, PhotoFrame, BoardingPass } from '@/components/course/HeroVisuals';
 import { CplHours, A320Routes, A320Pay, CabinMentorship, AdaptDisclaimer, CadetProgrammes, CadetNios, GroundStaffSalary, CplSalaryProgression } from '@/components/course/CourseExtras';
+import BrochureDownload from '@/components/sections/BrochureDownload';
 import { COURSE_PAGES } from '@/data/coursePages';
 import { getCourse, type CourseId } from '@/data/courses';
+import { BROCHURES } from '@/data/site';
 import { abs } from '@/lib/schema';
 
 const SLUG_TO_ID: Record<string, CourseId> = {
@@ -50,6 +52,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         heroAside={<FounderPanel />}
         afterCurriculum={<CplHours />}
         outcomesContent={<CplSalaryProgression />}
+        beforeCta={<BrochureDownload brochures={BROCHURES.filter((b) => b.slug === 'cpl-prospectus')} />}
       />
     );
   }
@@ -93,6 +96,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           />
         }
         afterOverview={<CabinMentorship />}
+        beforeCta={<BrochureDownload brochures={BROCHURES.filter((b) => b.slug === 'cabin-crew-ground-staff')} />}
       />
     );
   }
@@ -155,6 +159,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         />
       }
       outcomesContent={<GroundStaffSalary />}
+      beforeCta={<BrochureDownload brochures={BROCHURES.filter((b) => b.slug === 'cabin-crew-ground-staff')} />}
     />
   );
 }
